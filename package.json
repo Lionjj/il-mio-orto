@@ -1,0 +1,16 @@
+{
+  "name": "il-mio-orto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Orto da 50 m²: pianta, rotazione, calendario e lavori del mese",
+  "scripts": {
+    "unisci": "node sorgenti/unisci.mjs",
+    "prova:dati": "node sorgenti/valida-orto.mjs && node sorgenti/prova-motore.mjs && node sorgenti/prova-mutazioni.mjs && node sorgenti/prova-continuita.mjs",
+    "prova:pagina": "node prove/verifica-pagina.mjs && node prove/prova-telefono.mjs && node prove/prova-requisiti.mjs",
+    "test": "npm run prova:dati && npm run prova:pagina"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

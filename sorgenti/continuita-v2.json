@@ -1,0 +1,985 @@
+{
+ "fave": {
+  "tipo": "varieta",
+  "testo": "Nel piano le fave si seminano a novembre e si raccolgono ad aprile-maggio: è l'unico giro che entra. Un secondo giro chiederebbe un altro letto, quindi sarebbe in alternativa a un altro ortaggio. Le fonti citano queste varietà, senza dire quale sia la più precoce.",
+  "varieta": [
+   {
+    "nome": "Supersimonia",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "aguadulce"
+   },
+   {
+    "nome": "Sciabola Verde",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Reina Bianca",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Quarantina",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     21,
+     22
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/fave/",
+   "https://sgaravatti.net/en/blogs/notizie/fava-suggerimenti-per-farla-crescere-periodo-di-semina-e-tempi-di-raccolta"
+  ]
+ },
+ "piselli": {
+  "tipo": "varieta",
+  "testo": "Semina a novembre una varietà adatta all'autunno come Progress e raccogli a maggio: è il giro che il piano prevede. Per scaglionare di più, semina San Cristoforo (precoce) e poi Lincoln (tardivo) da marzo in avanti, con raccolta 90-100 giorni dopo la semina primaverile: sono semine in più, fuori piano, in alternativa a un altro ortaggio.",
+  "varieta": [
+   {
+    "nome": "Progress",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "per la semina d'autunno"
+   },
+   {
+    "nome": "San Cristoforo",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "fuoriPiano": true
+   },
+   {
+    "nome": "Lincoln",
+    "ciclo": "tardivo",
+    "certezza": "fonte",
+    "fuoriPiano": true
+   },
+   {
+    "nome": "Vitara",
+    "ciclo": "tardivo",
+    "certezza": "fonte",
+    "fuoriPiano": true
+   },
+   {
+    "nome": "Gigante svizzero",
+    "ciclo": "tardivo",
+    "certezza": "fonte",
+    "fuoriPiano": true
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     21,
+     22
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     6
+    ],
+    "fuoriPiano": true
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/piselli/",
+   "https://www.giardinaggio.it/ortofrutta/coltivazione-ortaggi/coltivazione-piselli.asp"
+  ]
+ },
+ "aglio": {
+  "tipo": "conserva",
+  "testo": "Pianta a novembre (il primo anno a febbraio) e raccogli a giugno-luglio: un solo raccolto l'anno, con lo stesso tempo di coltura nei due casi. Fai asciugare 1-2 giorni al sole e appendi in un posto fresco e all'ombra: l'aglio bianco dura 6-8 mesi (stima di un lettore), quello rosato poco.",
+  "varieta": [
+   {
+    "nome": "Sulmona",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "aglio rosso: fa il fiore; il bianco si conserva più a lungo"
+   }
+  ],
+  "conserva": {
+   "come": "appeso all'ombra in un posto fresco, dopo 1-2 giorni al sole; il bianco dura di più del rosato",
+   "mesi": [
+    6,
+    3
+   ]
+  },
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     21,
+     22
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     4
+    ],
+    "soloAnno1": true
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/aglio/"
+  ]
+ },
+ "cipolle": {
+  "tipo": "conserva",
+  "testo": "Il piano ha il giro primaverile: semina al riparo da gennaio a febbraio, trapianta a marzo-aprile e raccogli da giugno ad agosto. Il tipo autunnale (trapianto a ottobre-novembre, raccolta ad aprile-maggio) darebbe cipolle prima, ma il letto è occupato dagli spinaci: in alternativa. Asciuga 1-2 giorni al sole e tieni al buio, ventilato; restano dormienti 60-120 giorni, di più le dorate (Parma, Bologna), molto meno la rossa di Tropea.",
+  "varieta": [
+   {
+    "nome": "Tropea",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "nota": "cipolla rossa: precoce, si conserva poco"
+   },
+   {
+    "nome": "Parma",
+    "ciclo": "tardivo",
+    "certezza": "fonte",
+    "nota": "cipolla dorata: tardiva, si conserva più a lungo"
+   },
+   {
+    "nome": "Bologna",
+    "ciclo": "tardivo",
+    "certezza": "fonte",
+    "nota": "cipolla dorata: tardiva, si conserva più a lungo"
+   }
+  ],
+  "conserva": {
+   "come": "seccate al sole, al buio e ventilate, con le foglie intrecciate",
+   "mesi": [
+    6,
+    12
+   ]
+  },
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     1,
+     4
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     19,
+     22
+    ],
+    "raccolta": [
+     7,
+     10
+    ],
+    "fuoriPiano": true,
+    "nota": "tipo autunnale"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/cipolle/"
+  ]
+ },
+ "patate-dolci": {
+  "tipo": "unico",
+  "testo": "Un solo raccolto l'anno: scava a settembre-ottobre. Falle asciugare almeno una settimana in un posto ventilato, poi circa 2 settimane a 14 °C circa; la fonte non dà una durata di conservazione.",
+  "varieta": [],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.cosedicasa.com/casa-in-fiore/orto/patate-dolci-americane-nellorto-61205"
+  ]
+ },
+ "prezzemolo": {
+  "tipo": "taglio",
+  "testo": "Una semina basta: dal primo taglio, 60-80 giorni dopo, taglia le foglie a più riprese fino a dicembre e la pianta ricaccia. Con le piantine il primo taglio arriva dopo circa 15 giorni dal trapianto. La ricerca non indica varietà.",
+  "varieta": [],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/erbe/il-prezzemolo/"
+  ]
+ },
+ "rucola": {
+  "tipo": "taglio",
+  "testo": "Semina a marzo-aprile: dopo circa 30 giorni tagli (aprile-maggio) e la rucola ricaccia, fino a 5-6 tagli. Il piano dà posto solo a questo giro, fino a metà maggio; una semina a settembre per tagliare in autunno non ha letto libero: è fuori piano, in alternativa a un altro ortaggio.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     17,
+     18
+    ],
+    "fuoriPiano": true
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/rucola/"
+  ]
+ },
+ "spinaci": {
+  "tipo": "turni",
+  "testo": "Fai due semine: Matador, precoce, a febbraio-marzo per raccogliere ad aprile-maggio, e Gigante d'Inverno a ottobre per le foglie d'inverno, da novembre a marzo. Cogli le foglie esterne: ricrescono. Dal seme alla prima raccolta passano 28-42 giorni.",
+  "varieta": [
+   {
+    "nome": "Matador",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Gigante d'Inverno",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "per la semina d'ottobre"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     4,
+     6
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     19,
+     20
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/spinaci/",
+   "https://www.greenme.it/?p=530685"
+  ]
+ },
+ "carote": {
+  "tipo": "turni",
+  "testo": "Semina a marzo-aprile per raccogliere da giugno, e a luglio-agosto per raccogliere fino a novembre. Kuroda è precoce: con una semina anticipata a febbraio, volendo sotto tunnel, anticipi la raccolta, ma il piano parte a marzo, quindi è in alternativa. Il ciclo va da 75 a 130 giorni, a seconda della varietà e della stagione.",
+  "varieta": [
+   {
+    "nome": "Kuroda",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Nantese",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     13,
+     16
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     4
+    ],
+    "fuoriPiano": true,
+    "nota": "varietà precoce, anche sotto tunnel"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/carote/"
+  ]
+ },
+ "bietola": {
+  "tipo": "taglio",
+  "testo": "Una sola semina in primavera basta: cogli le foglie esterne e lascia il cuore, la pianta ricaccia e dà da maggio a novembre. Secondo la fonte la stessa pianta può restare in produzione anche per un anno.",
+  "varieta": [
+   {
+    "nome": "Feurio",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "bietola rossa"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/coste/"
+  ]
+ },
+ "sedano": {
+  "tipo": "unico",
+  "testo": "Il sedano da coste, il tipo del piano, si taglia una volta sola, a settembre-ottobre. Per più tagli scegli il tipo da taglio, Safir, che ricaccia dopo il taglio.",
+  "varieta": [
+   {
+    "nome": "Dorato d'Asti",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Monterey",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Safir",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "sedano da taglio: ricaccia"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/il-sedano/"
+  ]
+ },
+ "finocchi": {
+  "tipo": "varieta",
+  "testo": "Nel piano c'è il ciclo d'autunno: semina a luglio e raccogli a novembre-dicembre il Romanesco, tondo. Il Mantovano, piatto, è il tipo primaverile: seminato a marzo si raccoglie a giugno, ma il letto è occupato dall'aglio, quindi è in alternativa. Dalla semina servono da 80 a 150 giorni, secondo la fonte.",
+  "varieta": [
+   {
+    "nome": "Romanesco",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "tondo, d'autunno"
+   },
+   {
+    "nome": "Mantovano",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "piatto, di primavera",
+    "fuoriPiano": true
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     13,
+     14
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     6
+    ],
+    "raccolta": [
+     11,
+     12
+    ],
+    "fuoriPiano": true
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/finocchio/",
+   "https://www.ortodacoltivare.it/guide/seminare-finocchio/"
+  ]
+ },
+ "lattuga": {
+  "tipo": "turni",
+  "testo": "Semina ogni 20-25 giorni anziché tutta insieme: il piano ha due turni in primavera (semenzaio da febbraio ad aprile, trapianto a marzo-aprile) e due in autunno (semina a settembre, trapianto a ottobre). Raccogli ad aprile-maggio e a novembre; le lattughe tipo lollo e biscia si tagliano 3 volte, quelle a cappuccio una volta sola. Più turni, o un semenzaio a gennaio e ad agosto, non hanno posto: sono in alternativa.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     8
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     17,
+     18
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     19,
+     20
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     1,
+     2
+    ],
+    "fuoriPiano": true,
+    "nota": "semenzaio"
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     15,
+     16
+    ],
+    "fuoriPiano": true,
+    "nota": "semenzaio"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/lattuga/",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/seminare-le-insalate-da-taglio-in-modo-scalare-98700"
+  ]
+ },
+ "pomodori": {
+  "tipo": "varieta",
+  "testo": "Un solo ciclo, ma lo allunghi scegliendo i ritmi: Dunne è precoce, San Marzano medio-precoce, Costoluto di Parma tardivo; così raccogli da agosto a settembre. Lascia crescere le indeterminate senza fermarle e cima a settembre. Per pomodori più tardivi trapianta a fine luglio o radica i succhioni come talee: servono posti in più, in alternativa.",
+  "varieta": [
+   {
+    "nome": "Dunne",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "San Marzano",
+    "ciclo": "medio",
+    "certezza": "fonte",
+    "nota": "medio-precoce"
+   },
+   {
+    "nome": "Costoluto di Parma",
+    "ciclo": "tardivo",
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "trapianto",
+    "quando": [
+     10,
+     12
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     13,
+     14
+    ],
+    "fuoriPiano": true
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.cosedicasa.com/casa-in-fiore/orto/gli-accorgimenti-per-prolungare-la-raccolta-dei-pomodori-43079",
+   "https://www.ortodacoltivare.it/ortaggi/pomodoro/"
+  ]
+ },
+ "melanzane": {
+  "tipo": "taglio",
+  "testo": "Un solo ciclo, ma raccogli più volte da fine luglio a ottobre. Se in luglio il caldo ferma la produzione, riprende a settembre: aiuta una rete ombreggiante, e un tessuto non tessuto se fa freddo. Riminese è molto precoce.",
+  "varieta": [
+   {
+    "nome": "Riminese",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/melanzana/"
+  ]
+ },
+ "peperoni": {
+  "tipo": "taglio",
+  "testo": "Raccogli i frutti appena maturi: la pianta continua a produrre da luglio a settembre. Dall'allegagione al frutto maturo servono 50-100 giorni, secondo le fonti. È una pianta perenne, ma sotto i 12 °C ne soffre.",
+  "varieta": [],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/peperoni/",
+   "https://www.ortomio.it/piante-da-orto/peperone"
+  ]
+ },
+ "peperoncini": {
+  "tipo": "taglio",
+  "testo": "Raccogli i frutti man mano che maturano: la pianta produce da agosto a ottobre. Dall'allegagione servono almeno 30 giorni, spesso circa 45, per il frutto maturo. È perenne, ma sotto i 12 °C ne soffre.",
+  "varieta": [],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/peperoni-piccanti/"
+  ]
+ },
+ "fagioli": {
+  "tipo": "turni",
+  "testo": "Semina in due turni, a maggio e tra metà giugno e metà luglio, ognuno su metà del letto: raccogli da luglio a ottobre. Per il turno tardivo scegli i nani, che hanno il ciclo più rapido; la ricerca non dà l'intervallo tra le semine.",
+  "varieta": [
+   {
+    "nome": "Lingua di Fuoco",
+    "ciclo": "precoce",
+    "certezza": "indicativo",
+    "nota": "borlotto nano, circa 60 giorni da fresco e 70 da secco (dato di un riassunto di ricerca)"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     9,
+     10
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     12,
+     13
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/fagioli/",
+   "https://sgaravatti.net/en/products/fagiolo-borlotto-lingua-di-fuoco-nano"
+  ]
+ },
+ "ceci": {
+  "tipo": "unico",
+  "testo": "Un solo raccolto l'anno: semina a marzo e raccogli a giugno-luglio, lasciando i baccelli sulla pianta fino a quando sono secchi. Conservali in un barattolo ermetico, al fresco e all'asciutto, e proteggili dal tonchio; la fonte non indica una durata.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     6
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/verdure/ceci.html",
+   "https://www.ortodacoltivare.it/ortaggi/fagioli/"
+  ]
+ },
+ "lenticchie": {
+  "tipo": "unico",
+  "testo": "Un solo raccolto l'anno: semina a febbraio-marzo e raccogli a giugno-luglio, lasciando i baccelli sulla pianta fino a quando sono secchi. Conservale in un barattolo ermetico, al fresco e all'asciutto; la fonte non indica una durata.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     6
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/verdure/lenticchie.html",
+   "https://www.giardinaggio.it/orto/singoleorticole/lenticchia/lenticchia.asp"
+  ]
+ },
+ "arachidi": {
+  "tipo": "unico",
+  "testo": "Un solo raccolto l'anno: semina a maggio e raccogli a settembre-ottobre. La ricerca non indica varietà.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     9,
+     10
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/arachidi/"
+  ]
+ },
+ "zucche": {
+  "tipo": "conserva",
+  "testo": "Un solo raccolto l'anno, da agosto a novembre: per averne anche d'inverno scegli una varietà da conservare, come Butternut, Marina di Chioggia o Piacentina, e mangia presto Delica, Violina e Hokkaido, che reggono fino a fine anno. Fai asciugare i frutti circa 10 giorni all'aperto, al riparo dalla pioggia, con il picciolo attaccato. In cantina asciutta, non sotto i 10 °C, durano 4-5 mesi (stima di un lettore).",
+  "varieta": [
+   {
+    "nome": "Delica",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "nota": "90 giorni dal trapianto; da mangiare entro fine anno"
+   },
+   {
+    "nome": "Violina",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da mangiare entro fine anno"
+   },
+   {
+    "nome": "Hokkaido",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da mangiare entro fine anno"
+   },
+   {
+    "nome": "Butternut",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da lunga conservazione"
+   },
+   {
+    "nome": "Piacentina",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da lunga conservazione"
+   },
+   {
+    "nome": "Marina di Chioggia",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da lunga conservazione"
+   }
+  ],
+  "conserva": {
+   "come": "frutti asciugati 10 giorni all'aperto con il picciolo, poi in cantina asciutta non sotto i 10 °C",
+   "mesi": [
+    9,
+    3
+   ]
+  },
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortomio.it/piante-da-orto/zucca",
+   "https://www.ortomio.it/piante-da-orto/zucca/delica",
+   "https://www.ortodacoltivare.it/ortaggi/zucca/"
+  ]
+ },
+ "meloni": {
+  "tipo": "unico",
+  "testo": "Un solo raccolto l'anno: trapianta a giugno e raccogli ad agosto-settembre, 65-80 giorni dopo il trapianto. Dalla semina servono 120-160 giorni. La ricerca non indica varietà.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "trapianto",
+    "quando": [
+     11,
+     12
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/il-melone/",
+   "https://www.ortomio.it/piante-da-orto/melone"
+  ]
+ },
+ "fragole": {
+  "tipo": "varieta",
+  "testo": "Per mangiarne a lungo pianta unifere e rifiorenti insieme: le unifere danno un solo raccolto di 3-4 settimane (scegline una precoce e una tardiva, come Alba e Roxana, o Sandra, molto precoce), le rifiorenti come Albion e San Andreas producono da maggio a novembre, con una possibile sosta in luglio-agosto nelle pianure calde. Il piano ha tre moduli: rinnova un modulo all'anno a settembre, dal secondo anno, così ognuno ha al massimo 3 anni (le fonti parlano di 4-5).",
+  "varieta": [
+   {
+    "nome": "Sandra",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "nota": "unifera, molto precoce"
+   },
+   {
+    "nome": "Alba",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "unifera: la fonte consiglia una precoce e una tardiva insieme a Roxana"
+   },
+   {
+    "nome": "Roxana",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "unifera: la fonte consiglia una precoce e una tardiva insieme ad Alba"
+   },
+   {
+    "nome": "Albion",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "rifiorente",
+    "raccolta": [
+     9,
+     22
+    ]
+   },
+   {
+    "nome": "San Andreas",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "rifiorente",
+    "raccolta": [
+     9,
+     22
+    ]
+   },
+   {
+    "nome": "Anabelle",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "rifiorente",
+    "raccolta": [
+     9,
+     22
+    ]
+   },
+   {
+    "nome": "Anais",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "rifiorente",
+    "raccolta": [
+     9,
+     22
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/frutti/fragole/",
+   "https://www.cosedicasa.com/casa-in-fiore/piante/fragola-pianta-57490"
+  ]
+ },
+ "carciofi": {
+  "tipo": "varieta",
+  "testo": "Raccogli i capolini da marzo a maggio: il Romanesco è tardivo (fine primavera), il Violetto di Toscana resiste meglio al freddo. Ogni pianta dà 8-12 capolini, ma il primo anno di solito è scarso. Al Sud ci sono tipi autunnali, da ottobre: il piano non li prevede.",
+  "varieta": [
+   {
+    "nome": "Romanesco",
+    "ciclo": "tardivo",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Violetto di Toscana",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "più resistente al freddo"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/carciofi/"
+  ]
+ },
+ "topinambur": {
+  "tipo": "conserva",
+  "testo": "Un solo raccolto l'anno: scava i tuberi man mano che ti servono, da novembre in poi. Si conservano come le patate, in un posto fresco e asciutto o in una cassetta con la sabbia (parere dell'autore del sito).",
+  "varieta": [],
+  "conserva": {
+   "come": "in un posto fresco e asciutto, o in una cassetta con la sabbia",
+   "mesi": [
+    11,
+    3
+   ]
+  },
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/topinambur/"
+  ]
+ },
+ "asparagi": {
+  "tipo": "unico",
+  "testo": "Il primo raccolto arriva circa 2 anni dopo aver piantato le zampe, il raccolto pieno dal terzo anno. Poi raccogli una volta l'anno, da marzo a giugno.",
+  "varieta": [],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/asparagi/"
+  ]
+ },
+ "menta": {
+  "tipo": "taglio",
+  "testo": "Taglia quando ti servono le foglie, da aprile a settembre: ricaccia anche se la tagli a terra. Non serve scaglionare.",
+  "varieta": [
+   {
+    "nome": "piperita",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/erbe/menta/"
+  ]
+ },
+ "basilico": {
+  "tipo": "taglio",
+  "testo": "Cima le piante e raccogli più volte: nel piano da luglio a inizio ottobre. La fonte non descrive semine scalari. Genovese e Greco a palla sono le varietà citate.",
+  "varieta": [
+   {
+    "nome": "Genovese",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Greco a palla",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/erbe/basilico/"
+  ]
+ },
+ "patate": {
+  "tipo": "varieta",
+  "testo": "Il piano ha una patata precoce: semina a marzo-aprile (Everest, Liseta, Marine) e raccogli a giugno-luglio; al Nord il letto si libera più tardi: semina nella seconda metà di aprile e raccogli a luglio. Una seconda semina a fine estate è possibile solo nelle zone calde e con varietà a ciclo breve, senza garanzie: è fuori piano, in alternativa. Per conservarle servono varietà da serbo (Inova, Mozart, Penelope), con cicli di 100-140 giorni contro i 70-90 delle novelle, anch'esse in alternativa; al buio tra 4 e 8 °C restano dormienti 70-120 giorni.",
+  "varieta": [
+   {
+    "nome": "Everest",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Liseta",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Marine",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Primura",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "nota": "molto precoce, si conserva poco"
+   },
+   {
+    "nome": "Agata",
+    "ciclo": "precoce",
+    "certezza": "indicativo",
+    "nota": "dato di un riassunto di ricerca; si conserva poco"
+   },
+   {
+    "nome": "Inova",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da serbo",
+    "fuoriPiano": true
+   },
+   {
+    "nome": "Mozart",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da serbo",
+    "fuoriPiano": true
+   },
+   {
+    "nome": "Penelope",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "da serbo",
+    "fuoriPiano": true
+   }
+  ],
+  "conserva": {
+   "come": "al buio, tra 4 e 8 °C",
+   "mesi": [
+    6,
+    11
+   ]
+  },
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     15,
+     18
+    ],
+    "fuoriPiano": true,
+    "nota": "solo zone calde, non garantita"
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/patata/",
+   "https://www.ortodacoltivare.it/verdure/varieta/patate-semina.html",
+   "https://www.cosedicasa.com/casa-in-fiore/piante/patata-pianta-91355"
+  ]
+ }
+}

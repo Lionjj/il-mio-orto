@@ -1,0 +1,7715 @@
+{
+ "versione": 1,
+ "lingua": "it",
+ "convenzioni": {
+  "finestre": "Mezzo mese 1-24: 1 = 1-15 gennaio, 2 = 16-31 gennaio, ..., 24 = 16-31 dicembre. Una finestra è [a,b] con a<=b. Una finestra a cavallo dell'anno NON si spezza: si scrive con b>24 (b-24 è il mezzo mese dell'anno dopo). Es. 1 novembre-31 marzo = [21,30]. Massimo 24 mezzi mesi di durata.",
+  "tiles": "from<1 significa autunno dell'anno precedente (from+24); to>24 significa anno seguente. Es. from -3 = inizio novembre dell'anno prima. usaAnno1 sostituisce gli indici usa nel primo anno del piano. win:{nord|sud:[from,to]} sostituisce il periodo del Centro in quella regione. staffetta:true consente la sovrapposizione con il tile precedente (max 4 mezzi mesi). estendibileA = limite massimo del to (finestra opzionale).",
+  "slotRipetuti": "In Nord/Sud, se una coltura non usa una stagione (es. nessuna semina autunnale), la finestra è ripetuta così che lo stesso indice usa risolva in tutte e 3 le regioni.",
+  "certezza": "\"fonte\" = valore letto in una pagina con URL; \"indicativo\" = stima, valore da riassunto di ricerca o assente. calCert[regione][campo] ha una lettera f/i per ogni finestra, nello stesso ordine; una finestra Nord/Sud non verificata copia il Centro ed è \"i\".",
+  "giorni": "giorni da semina o da trapianto, secondo \"da\". Valori contati dalla fonte da altro momento (frutto, emergenza) non sono rietichettati: restano nella nota.",
+  "extras": "extras e tiles extra:true (grano saraceno, tagete): usa risolve in extras[id].cal; raccolta è facoltativa, per il grano saraceno è lo sfalcio.",
+  "ids": "Tile = riga+coltura (con -pri/-aut). Azioni a mano az-*, malattie m-*. I collegamenti vanno da azioni.previene a malattie.id.",
+  "prodotti": "Nessun dosaggio. prodotto.ammesso:\"verifica\" = non confermato per uso hobbistico. Unica cifra ammessa: il limite del rame 28 kg/ha in 7 anni.",
+  "malattie": "Per lenticchie, arachidi e patate dolci non è stata trovata nelle fonti alcuna malattia specifica: sono previste solo misure generali di prevenzione."
+ },
+ "extras": {
+  "grano-saraceno": {
+   "nome": "Grano saraceno (sovescio)",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       15,
+       16
+      ],
+      [
+       14,
+       15
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       18,
+       20
+      ],
+      [
+       17,
+       19
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       17,
+       18
+      ],
+      [
+       19,
+       19
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       20,
+       22
+      ],
+      [
+       21,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       15,
+       16
+      ],
+      [
+       14,
+       15
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       18,
+       20
+      ],
+      [
+       17,
+       19
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    }
+   },
+   "certezza": "indicativo",
+   "nota": "raccolta = sfalcio"
+  },
+  "tagete": {
+   "nome": "Tagete",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": []
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": []
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": []
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": []
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": []
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": []
+    }
+   },
+   "certezza": "indicativo"
+  }
+ },
+ "crops": {
+  "fave": {
+   "nome": "Fave",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       9
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       12
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       9
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 120,
+    "max": 180,
+    "sverna": true,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     20,
+     25
+    ],
+    "interfila": [
+     60,
+     70
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Nel piano le fave si seminano a novembre e si raccolgono ad aprile-maggio: è l'unico giro che entra. Un secondo giro chiederebbe un altro letto, quindi sarebbe in alternativa a un altro ortaggio. Le fonti citano queste varietà, senza dire quale sia la più precoce.",
+    "varieta": [
+     {
+      "nome": "Supersimonia",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "aguadulce"
+     },
+     {
+      "nome": "Sciabola Verde",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Reina Bianca",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Quarantina",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       21,
+       22
+      ]
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/fave/",
+     "https://sgaravatti.net/en/blogs/notizie/fava-suggerimenti-per-farla-crescere-periodo-di-semina-e-tempi-di-raccolta"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/fave-pianta-80390"
+   ]
+  },
+  "piselli": {
+   "nome": "Piselli",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [
+      [
+       21,
+       22
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       10
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "trapianto": [
+      [
+       5,
+       8
+      ]
+     ],
+     "raccolta": [
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       23
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "trapianto": [
+      [
+       21,
+       22
+      ]
+     ],
+     "raccolta": [
+      [
+       8,
+       10
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 90,
+    "max": 100,
+    "sverna": true,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     3,
+     5
+    ],
+    "interfila": [
+     60,
+     70
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Semina a novembre una varietà adatta all'autunno come Progress e raccogli a maggio: è il giro che il piano prevede. Per scaglionare di più, semina San Cristoforo (precoce) e poi Lincoln (tardivo) da marzo in avanti, con raccolta 90-100 giorni dopo la semina primaverile: sono semine in più, fuori piano, in alternativa a un altro ortaggio.",
+    "varieta": [
+     {
+      "nome": "Progress",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "per la semina d'autunno"
+     },
+     {
+      "nome": "San Cristoforo",
+      "ciclo": "precoce",
+      "certezza": "fonte",
+      "fuoriPiano": true
+     },
+     {
+      "nome": "Lincoln",
+      "ciclo": "tardivo",
+      "certezza": "fonte",
+      "fuoriPiano": true
+     },
+     {
+      "nome": "Vitara",
+      "ciclo": "tardivo",
+      "certezza": "fonte",
+      "fuoriPiano": true
+     },
+     {
+      "nome": "Gigante svizzero",
+      "ciclo": "tardivo",
+      "certezza": "fonte",
+      "fuoriPiano": true
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       21,
+       22
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       6
+      ],
+      "fuoriPiano": true
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/piselli/",
+     "https://www.giardinaggio.it/ortofrutta/coltivazione-ortaggi/coltivazione-piselli.asp"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/piselli-pianta-16510",
+    "https://www.greenme.it/?p=583832"
+   ]
+  },
+  "aglio": {
+   "nome": "Aglio",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       14,
+       16
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       19,
+       22
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 150,
+    "max": 180,
+    "sverna": true,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     10,
+     15
+    ],
+    "interfila": [
+     30,
+     30
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "conserva",
+    "testo": "Pianta a novembre (il primo anno a febbraio) e raccogli a giugno-luglio: un solo raccolto l'anno, con lo stesso tempo di coltura nei due casi. Fai asciugare 1-2 giorni al sole e appendi in un posto fresco e all'ombra: l'aglio bianco dura 6-8 mesi (stima di un lettore), quello rosato poco.",
+    "varieta": [
+     {
+      "nome": "Sulmona",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "aglio rosso: fa il fiore; il bianco si conserva più a lungo"
+     }
+    ],
+    "conserva": {
+     "come": "appeso all'ombra in un posto fresco, dopo 1-2 giorni al sole; il bianco dura di più del rosato",
+     "mesi": [
+      6,
+      3
+     ]
+    },
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       21,
+       22
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       3,
+       4
+      ],
+      "soloAnno1": true
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/aglio/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/mettere-a-dimora-laglio-98301"
+   ]
+  },
+  "cipolle": {
+   "nome": "Cipolle",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       1,
+       4
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ]
+     ],
+     "raccolta": [
+      [
+       11,
+       16
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       1,
+       4
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ]
+     ],
+     "raccolta": [
+      [
+       11,
+       16
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       1,
+       2
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 90,
+    "max": 120,
+    "nota": "Giorni dal trapianto: stima, le fonti danno solo i mesi.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     15,
+     20
+    ],
+    "interfila": [
+     25,
+     30
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "conserva",
+    "testo": "Il piano ha il giro primaverile: semina al riparo da gennaio a febbraio, trapianta a marzo-aprile e raccogli da giugno ad agosto. Il tipo autunnale (trapianto a ottobre-novembre, raccolta ad aprile-maggio) darebbe cipolle prima, ma il letto è occupato dagli spinaci: in alternativa. Asciuga 1-2 giorni al sole e tieni al buio, ventilato; restano dormienti 60-120 giorni, di più le dorate (Parma, Bologna), molto meno la rossa di Tropea.",
+    "varieta": [
+     {
+      "nome": "Tropea",
+      "ciclo": "precoce",
+      "certezza": "fonte",
+      "nota": "cipolla rossa: precoce, si conserva poco"
+     },
+     {
+      "nome": "Parma",
+      "ciclo": "tardivo",
+      "certezza": "fonte",
+      "nota": "cipolla dorata: tardiva, si conserva più a lungo"
+     },
+     {
+      "nome": "Bologna",
+      "ciclo": "tardivo",
+      "certezza": "fonte",
+      "nota": "cipolla dorata: tardiva, si conserva più a lungo"
+     }
+    ],
+    "conserva": {
+     "come": "seccate al sole, al buio e ventilate, con le foglie intrecciate",
+     "mesi": [
+      6,
+      12
+     ]
+    },
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       1,
+       4
+      ]
+     },
+     {
+      "tipo": "trapianto",
+      "quando": [
+       5,
+       8
+      ]
+     },
+     {
+      "tipo": "trapianto",
+      "quando": [
+       19,
+       22
+      ],
+      "raccolta": [
+       7,
+       10
+      ],
+      "fuoriPiano": true,
+      "nota": "tipo autunnale"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/cipolle/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/cipolla-pianta-32769"
+   ]
+  },
+  "patate-dolci": {
+   "nome": "Patate dolci",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       5,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       5,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       19,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       5,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       17,
+       18
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 120,
+    "max": 150,
+    "nota": "La fonte indica 200-250 giorni senza dire da quando: valore non usato.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     40,
+     40
+    ],
+    "interfila": [
+     80,
+     80
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Un solo raccolto l'anno: scava a settembre-ottobre. Falle asciugare almeno una settimana in un posto ventilato, poi circa 2 settimane a 14 °C circa; la fonte non dà una durata di conservazione.",
+    "varieta": [],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.cosedicasa.com/casa-in-fiore/orto/patate-dolci-americane-nellorto-61205"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/patate-dolci-americane-nellorto-61205"
+   ]
+  },
+  "prezzemolo": {
+   "nome": "Prezzemolo",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       12
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       24
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       7,
+       12
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       24
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       3,
+       10
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       24
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 60,
+    "max": 80,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     20,
+     25
+    ],
+    "interfila": [
+     30,
+     30
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Una semina basta: dal primo taglio, 60-80 giorni dopo, taglia le foglie a più riprese fino a dicembre e la pianta ricaccia. Con le piantine il primo taglio arriva dopo circa 15 giorni dal trapianto. La ricerca non indica varietà.",
+    "varieta": [],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/erbe/il-prezzemolo/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/prezzemolo-92640"
+   ]
+  },
+  "rucola": {
+   "nome": "Rucola",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       10
+      ],
+      [
+       19,
+       22
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       10
+      ],
+      [
+       19,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       10
+      ],
+      [
+       19,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f",
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 21,
+    "max": 42,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     5,
+     10
+    ],
+    "interfila": [
+     20,
+     30
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Semina a marzo-aprile: dopo circa 30 giorni tagli (aprile-maggio) e la rucola ricaccia, fino a 5-6 tagli. Il piano dà posto solo a questo giro, fino a metà maggio; una semina a settembre per tagliare in autunno non ha letto libero: è fuori piano, in alternativa a un altro ortaggio.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       8
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       17,
+       18
+      ],
+      "fuoriPiano": true
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/rucola/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/rucola-pianta-67678"
+   ]
+  },
+  "spinaci": {
+   "nome": "Spinaci",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       4,
+       8
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       7,
+       9
+      ],
+      [
+       21,
+       30
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       16,
+       20
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       10
+      ],
+      [
+       19,
+       28
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       3,
+       6
+      ],
+      [
+       19,
+       22
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       5,
+       8
+      ],
+      [
+       21,
+       30
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f",
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i",
+      "f"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 28,
+    "max": 60,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     10,
+     15
+    ],
+    "interfila": [
+     25,
+     30
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "turni",
+    "testo": "Fai due semine: Matador, precoce, a febbraio-marzo per raccogliere ad aprile-maggio, e Gigante d'Inverno a ottobre per le foglie d'inverno, da novembre a marzo. Cogli le foglie esterne: ricrescono. Dal seme alla prima raccolta passano 28-42 giorni.",
+    "varieta": [
+     {
+      "nome": "Matador",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Gigante d'Inverno",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "per la semina d'ottobre"
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       4,
+       6
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       19,
+       20
+      ]
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/spinaci/",
+     "https://www.greenme.it/?p=530685"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/spinaci-pianta-30889"
+   ]
+  },
+  "carote": {
+   "nome": "Carote",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ],
+      [
+       13,
+       16
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       22
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       7,
+       10
+      ],
+      [
+       14,
+       16
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ],
+      [
+       15,
+       18
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 70,
+    "max": 130,
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     3,
+     5
+    ],
+    "interfila": [
+     20,
+     30
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "turni",
+    "testo": "Semina a marzo-aprile per raccogliere da giugno, e a luglio-agosto per raccogliere fino a novembre. Kuroda è precoce: con una semina anticipata a febbraio, volendo sotto tunnel, anticipi la raccolta, ma il piano parte a marzo, quindi è in alternativa. Il ciclo va da 75 a 130 giorni, a seconda della varietà e della stagione.",
+    "varieta": [
+     {
+      "nome": "Kuroda",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Nantese",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       8
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       13,
+       16
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       3,
+       4
+      ],
+      "fuoriPiano": true,
+      "nota": "varietà precoce, anche sotto tunnel"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/carote/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/carota-76067"
+   ]
+  },
+  "bietola": {
+   "nome": "Bietola",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       15,
+       16
+      ]
+     ],
+     "trapianto": [
+      [
+       7,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       22
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       15,
+       16
+      ]
+     ],
+     "trapianto": [
+      [
+       7,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       10
+      ],
+      [
+       15,
+       16
+      ]
+     ],
+     "trapianto": [
+      [
+       7,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "f"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 50,
+    "max": 60,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     30,
+     30
+    ],
+    "interfila": [
+     40,
+     40
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Una sola semina in primavera basta: cogli le foglie esterne e lascia il cuore, la pianta ricaccia e dà da maggio a novembre. Secondo la fonte la stessa pianta può restare in produzione anche per un anno.",
+    "varieta": [
+     {
+      "nome": "Feurio",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "bietola rossa"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/coste/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/bietola-da-costa-24382"
+   ]
+  },
+  "sedano": {
+   "nome": "Sedano",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 180,
+    "max": 180,
+    "nota": "Dato di un lettore, non verificato.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     25,
+     30
+    ],
+    "interfila": [
+     40,
+     40
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Il sedano da coste, il tipo del piano, si taglia una volta sola, a settembre-ottobre. Per più tagli scegli il tipo da taglio, Safir, che ricaccia dopo il taglio.",
+    "varieta": [
+     {
+      "nome": "Dorato d'Asti",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Monterey",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Safir",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "sedano da taglio: ricaccia"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/il-sedano/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://qualcherisposta.it/quando-si-pianta-il-sedano"
+   ]
+  },
+  "finocchi": {
+   "nome": "Finocchi",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       13,
+       16
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       18
+      ]
+     ],
+     "raccolta": [
+      [
+       21,
+       24
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       13,
+       16
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       18
+      ]
+     ],
+     "raccolta": [
+      [
+       21,
+       24
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       13,
+       16
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       18
+      ]
+     ],
+     "raccolta": [
+      [
+       21,
+       24
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 80,
+    "max": 150,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     20,
+     25
+    ],
+    "interfila": [
+     50,
+     50
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Nel piano c'è il ciclo d'autunno: semina a luglio e raccogli a novembre-dicembre il Romanesco, tondo. Il Mantovano, piatto, è il tipo primaverile: seminato a marzo si raccoglie a giugno, ma il letto è occupato dall'aglio, quindi è in alternativa. Dalla semina servono da 80 a 150 giorni, secondo la fonte.",
+    "varieta": [
+     {
+      "nome": "Romanesco",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "tondo, d'autunno"
+     },
+     {
+      "nome": "Mantovano",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "piatto, di primavera",
+      "fuoriPiano": true
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       13,
+       14
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       6
+      ],
+      "raccolta": [
+       11,
+       12
+      ],
+      "fuoriPiano": true
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/finocchio/",
+     "https://www.ortodacoltivare.it/guide/seminare-finocchio/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/i-finocchi-94029"
+   ]
+  },
+  "lattuga": {
+   "nome": "Lattuga",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       3,
+       8
+      ],
+      [
+       17,
+       18
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ],
+      [
+       19,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       8,
+       10
+      ],
+      [
+       21,
+       22
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       5,
+       10
+      ],
+      [
+       17,
+       18
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       7,
+       10
+      ],
+      [
+       19,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       10,
+       12
+      ],
+      [
+       21,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       3,
+       8
+      ],
+      [
+       17,
+       18
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ],
+      [
+       19,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       8,
+       10
+      ],
+      [
+       21,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i",
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "f"
+     ],
+     "raccolta": [
+      "i",
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i",
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i",
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i",
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 80,
+    "max": 100,
+    "nota": "Fonte non precisa il punto di partenza.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     25,
+     30
+    ],
+    "interfila": [
+     25,
+     35
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "turni",
+    "testo": "Semina ogni 20-25 giorni anziché tutta insieme: il piano ha due turni in primavera (semenzaio da febbraio ad aprile, trapianto a marzo-aprile) e due in autunno (semina a settembre, trapianto a ottobre). Raccogli ad aprile-maggio e a novembre; le lattughe tipo lollo e biscia si tagliano 3 volte, quelle a cappuccio una volta sola. Più turni, o un semenzaio a gennaio e ad agosto, non hanno posto: sono in alternativa.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       3,
+       8
+      ]
+     },
+     {
+      "tipo": "trapianto",
+      "quando": [
+       5,
+       8
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       17,
+       18
+      ]
+     },
+     {
+      "tipo": "trapianto",
+      "quando": [
+       19,
+       20
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       1,
+       2
+      ],
+      "fuoriPiano": true,
+      "nota": "semenzaio"
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       15,
+       16
+      ],
+      "fuoriPiano": true,
+      "nota": "semenzaio"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/lattuga/",
+     "https://www.cosedicasa.com/casa-in-fiore/orto/seminare-le-insalate-da-taglio-in-modo-scalare-98700"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/come-coltivare-la-lattuga-in-autunno-nell-orto-10778"
+   ]
+  },
+  "pomodori": {
+   "nome": "Pomodori",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       18
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       18
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       18
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 70,
+    "max": 100,
+    "nota": "San Marzano: \"poco più di 80\" giorni, punto di partenza non chiaro.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     40,
+     50
+    ],
+    "interfila": [
+     70,
+     80
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Un solo ciclo, ma lo allunghi scegliendo i ritmi: Dunne è precoce, San Marzano medio-precoce, Costoluto di Parma tardivo; così raccogli da agosto a settembre. Lascia crescere le indeterminate senza fermarle e cima a settembre. Per pomodori più tardivi trapianta a fine luglio o radica i succhioni come talee: servono posti in più, in alternativa.",
+    "varieta": [
+     {
+      "nome": "Dunne",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "San Marzano",
+      "ciclo": "medio",
+      "certezza": "fonte",
+      "nota": "medio-precoce"
+     },
+     {
+      "nome": "Costoluto di Parma",
+      "ciclo": "tardivo",
+      "certezza": "fonte"
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "trapianto",
+      "quando": [
+       10,
+       12
+      ]
+     },
+     {
+      "tipo": "trapianto",
+      "quando": [
+       13,
+       14
+      ],
+      "fuoriPiano": true
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.cosedicasa.com/casa-in-fiore/orto/gli-accorgimenti-per-prolungare-la-raccolta-dei-pomodori-43079",
+     "https://www.ortodacoltivare.it/ortaggi/pomodoro/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/coltivare-i-pomodori-nellorto-semina-trapianto-e-raccolta-71828"
+   ]
+  },
+  "melanzane": {
+   "nome": "Melanzane",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       14,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       14,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       14,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 60,
+    "max": 70,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     50,
+     60
+    ],
+    "interfila": [
+     70,
+     80
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Un solo ciclo, ma raccogli più volte da fine luglio a ottobre. Se in luglio il caldo ferma la produzione, riprende a settembre: aiuta una rete ombreggiante, e un tessuto non tessuto se fa freddo. Riminese è molto precoce.",
+    "varieta": [
+     {
+      "nome": "Riminese",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/melanzana/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/come-coltivare-le-melanzane-nellorto-27071"
+   ]
+  },
+  "peperoni": {
+   "nome": "Peperoni",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       18
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       18
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       18
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 80,
+    "max": 130,
+    "nota": "La fonte dice 50-100 giorni dalla formazione del frutto, non dal trapianto.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     50,
+     50
+    ],
+    "interfila": [
+     50,
+     70
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Raccogli i frutti appena maturi: la pianta continua a produrre da luglio a settembre. Dall'allegagione al frutto maturo servono 50-100 giorni, secondo le fonti. È una pianta perenne, ma sotto i 12 °C ne soffre.",
+    "varieta": [],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/peperoni/",
+     "https://www.ortomio.it/piante-da-orto/peperone"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/orto/coltivare-i-peperoni-e-ricette-69078"
+   ]
+  },
+  "peperoncini": {
+   "nome": "Peperoncini",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       1,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       1,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       1,
+       6
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       9,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 80,
+    "max": 120,
+    "nota": "Fonte: almeno 30-45 giorni dalla formazione del frutto.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     40,
+     40
+    ],
+    "interfila": [
+     60,
+     60
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Raccogli i frutti man mano che maturano: la pianta produce da agosto a ottobre. Dall'allegagione servono almeno 30 giorni, spesso circa 45, per il frutto maturo. È perenne, ma sotto i 12 °C ne soffre.",
+    "varieta": [],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/peperoni-piccanti/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/peperoncino-pianta-38669"
+   ]
+  },
+  "fagioli": {
+   "nome": "Fagioli",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       9,
+       14
+      ]
+     ],
+     "trapianto": [
+      [
+       8,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       11,
+       14
+      ]
+     ],
+     "trapianto": [
+      [
+       8,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       9,
+       12
+      ]
+     ],
+     "trapianto": [
+      [
+       8,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 80,
+    "max": 120,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     10,
+     15
+    ],
+    "interfila": [
+     50,
+     60
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "turni",
+    "testo": "Semina in due turni, a maggio e tra metà giugno e metà luglio, ognuno su metà del letto: raccogli da luglio a ottobre. Per il turno tardivo scegli i nani, che hanno il ciclo più rapido; la ricerca non dà l'intervallo tra le semine.",
+    "varieta": [
+     {
+      "nome": "Lingua di Fuoco",
+      "ciclo": "precoce",
+      "certezza": "indicativo",
+      "nota": "borlotto nano, circa 60 giorni da fresco e 70 da secco (dato di un riassunto di ricerca)"
+     }
+    ],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       9,
+       10
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       12,
+       13
+      ]
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/fagioli/",
+     "https://sgaravatti.net/en/products/fagiolo-borlotto-lingua-di-fuoco-nano"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/fagioli-pianta-16900"
+   ]
+  },
+  "ceci": {
+   "nome": "Ceci",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ],
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       13,
+       14
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       9,
+       12
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 120,
+    "max": 180,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     10,
+     10
+    ],
+    "interfila": [
+     40,
+     40
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Un solo raccolto l'anno: semina a marzo e raccogli a giugno-luglio, lasciando i baccelli sulla pianta fino a quando sono secchi. Conservali in un barattolo ermetico, al fresco e all'asciutto, e proteggili dal tonchio; la fonte non indica una durata.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       6
+      ]
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/verdure/ceci.html",
+     "https://www.ortodacoltivare.it/ortaggi/fagioli/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.ortodacoltivare.it"
+   ]
+  },
+  "lenticchie": {
+   "nome": "Lenticchie",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       21,
+       22
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       14
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i",
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 120,
+    "max": 150,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     5,
+     5
+    ],
+    "interfila": [
+     30,
+     30
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Un solo raccolto l'anno: semina a febbraio-marzo e raccogli a giugno-luglio, lasciando i baccelli sulla pianta fino a quando sono secchi. Conservale in un barattolo ermetico, al fresco e all'asciutto; la fonte non indica una durata.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       3,
+       6
+      ]
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/verdure/lenticchie.html",
+     "https://www.giardinaggio.it/orto/singoleorticole/lenticchia/lenticchia.asp"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.giardinaggio.it/orto/singoleorticole/lenticchia/lenticchia.asp"
+   ]
+  },
+  "arachidi": {
+   "nome": "Arachidi",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       9,
+       10
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       10,
+       10
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       9,
+       10
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       17,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 100,
+    "max": 130,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     20,
+     20
+    ],
+    "interfila": [
+     50,
+     50
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Un solo raccolto l'anno: semina a maggio e raccogli a settembre-ottobre. La ricerca non indica varietà.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       9,
+       10
+      ]
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/arachidi/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.greenme.it/abitare/orto-e-giardino/12591-coltivare-arachidi-vaso"
+   ]
+  },
+  "zucche": {
+   "nome": "Zucche",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       10,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       16,
+       22
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       16,
+       22
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       10,
+       10
+      ]
+     ],
+     "raccolta": [
+      [
+       16,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 90,
+    "max": 130,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     150,
+     200
+    ],
+    "interfila": [
+     200,
+     200
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "conserva",
+    "testo": "Un solo raccolto l'anno, da agosto a novembre: per averne anche d'inverno scegli una varietà da conservare, come Butternut, Marina di Chioggia o Piacentina, e mangia presto Delica, Violina e Hokkaido, che reggono fino a fine anno. Fai asciugare i frutti circa 10 giorni all'aperto, al riparo dalla pioggia, con il picciolo attaccato. In cantina asciutta, non sotto i 10 °C, durano 4-5 mesi (stima di un lettore).",
+    "varieta": [
+     {
+      "nome": "Delica",
+      "ciclo": "precoce",
+      "certezza": "fonte",
+      "nota": "90 giorni dal trapianto; da mangiare entro fine anno"
+     },
+     {
+      "nome": "Violina",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da mangiare entro fine anno"
+     },
+     {
+      "nome": "Hokkaido",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da mangiare entro fine anno"
+     },
+     {
+      "nome": "Butternut",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da lunga conservazione"
+     },
+     {
+      "nome": "Piacentina",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da lunga conservazione"
+     },
+     {
+      "nome": "Marina di Chioggia",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da lunga conservazione"
+     }
+    ],
+    "conserva": {
+     "come": "frutti asciugati 10 giorni all'aperto con il picciolo, poi in cantina asciutta non sotto i 10 °C",
+     "mesi": [
+      9,
+      3
+     ]
+    },
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortomio.it/piante-da-orto/zucca",
+     "https://www.ortomio.it/piante-da-orto/zucca/delica",
+     "https://www.ortodacoltivare.it/ortaggi/zucca/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/zucca-pianta-14282",
+    "https://www.ortodacoltivare.it/ortaggi/zucca/"
+   ]
+  },
+  "meloni": {
+   "nome": "Meloni",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       15,
+       18
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       16,
+       19
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       3,
+       6
+      ]
+     ],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [
+      [
+       11,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       13,
+       17
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "f"
+     ],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 65,
+    "max": 80,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     80,
+     100
+    ],
+    "interfila": [
+     150,
+     200
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Un solo raccolto l'anno: trapianta a giugno e raccogli ad agosto-settembre, 65-80 giorni dopo il trapianto. Dalla semina servono 120-160 giorni. La ricerca non indica varietà.",
+    "varieta": [],
+    "giri": [
+     {
+      "tipo": "trapianto",
+      "quando": [
+       11,
+       12
+      ]
+     }
+    ],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/il-melone/",
+     "https://www.ortomio.it/piante-da-orto/melone"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/melone-pianta-40383"
+   ]
+  },
+  "fragole": {
+   "nome": "Fragole",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       20
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       14
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       20
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       14
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       17,
+       20
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       14
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "f",
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 90,
+    "max": 90,
+    "nota": "Stima dell'autore della scheda.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     30,
+     30
+    ],
+    "interfila": [
+     40,
+     50
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Per mangiarne a lungo pianta unifere e rifiorenti insieme: le unifere danno un solo raccolto di 3-4 settimane (scegline una precoce e una tardiva, come Alba e Roxana, o Sandra, molto precoce), le rifiorenti come Albion e San Andreas producono da maggio a novembre, con una possibile sosta in luglio-agosto nelle pianure calde. Il piano ha tre moduli: rinnova un modulo all'anno a settembre, dal secondo anno, così ognuno ha al massimo 3 anni (le fonti parlano di 4-5).",
+    "varieta": [
+     {
+      "nome": "Sandra",
+      "ciclo": "precoce",
+      "certezza": "fonte",
+      "nota": "unifera, molto precoce"
+     },
+     {
+      "nome": "Alba",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "unifera: la fonte consiglia una precoce e una tardiva insieme a Roxana"
+     },
+     {
+      "nome": "Roxana",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "unifera: la fonte consiglia una precoce e una tardiva insieme ad Alba"
+     },
+     {
+      "nome": "Albion",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "rifiorente",
+      "raccolta": [
+       9,
+       22
+      ]
+     },
+     {
+      "nome": "San Andreas",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "rifiorente",
+      "raccolta": [
+       9,
+       22
+      ]
+     },
+     {
+      "nome": "Anabelle",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "rifiorente",
+      "raccolta": [
+       9,
+       22
+      ]
+     },
+     {
+      "nome": "Anais",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "rifiorente",
+      "raccolta": [
+       9,
+       22
+      ]
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/frutti/fragole/",
+     "https://www.cosedicasa.com/casa-in-fiore/piante/fragola-pianta-57490"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/fragola-pianta-57490"
+   ]
+  },
+  "carciofi": {
+   "nome": "Carciofi",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       18,
+       20
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "raccolta": [
+      [
+       5,
+       10
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       18,
+       20
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "raccolta": [
+      [
+       5,
+       10
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       18,
+       20
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "raccolta": [
+      [
+       5,
+       10
+      ],
+      [
+       19,
+       22
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "f",
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "f",
+      "f"
+     ]
+    }
+   },
+   "giorni": {
+    "anni": "dal 2° anno",
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     80,
+     100
+    ],
+    "interfila": [
+     100,
+     150
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Raccogli i capolini da marzo a maggio: il Romanesco è tardivo (fine primavera), il Violetto di Toscana resiste meglio al freddo. Ogni pianta dà 8-12 capolini, ma il primo anno di solito è scarso. Al Sud ci sono tipi autunnali, da ottobre: il piano non li prevede.",
+    "varieta": [
+     {
+      "nome": "Romanesco",
+      "ciclo": "tardivo",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Violetto di Toscana",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "più resistente al freddo"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/carciofi/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/carciofo-64598"
+   ]
+  },
+  "topinambur": {
+   "nome": "Topinambur",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       21,
+       30
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       7,
+       10
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       21,
+       30
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       21,
+       30
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 180,
+    "max": 240,
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     30,
+     45
+    ],
+    "interfila": [
+     50,
+     60
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "conserva",
+    "testo": "Un solo raccolto l'anno: scava i tuberi man mano che ti servono, da novembre in poi. Si conservano come le patate, in un posto fresco e asciutto o in una cassetta con la sabbia (parere dell'autore del sito).",
+    "varieta": [],
+    "conserva": {
+     "come": "in un posto fresco e asciutto, o in una cassetta con la sabbia",
+     "mesi": [
+      11,
+      3
+     ]
+    },
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/topinambur/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/topinambur-pianta-82122"
+   ]
+  },
+  "asparagi": {
+   "nome": "Asparagi",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       3,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       6,
+       11
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       3,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       6,
+       11
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       3,
+       6
+      ]
+     ],
+     "raccolta": [
+      [
+       6,
+       11
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "f"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "anni": "dal 3° anno",
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     30,
+     40
+    ],
+    "interfila": [
+     100,
+     100
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "unico",
+    "testo": "Il primo raccolto arriva circa 2 anni dopo aver piantato le zampe, il raccolto pieno dal terzo anno. Poi raccogli una volta l'anno, da marzo a giugno.",
+    "varieta": [],
+    "certezza": "indicativo",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/asparagi/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/asparago-pianta-51099"
+   ]
+  },
+  "menta": {
+   "nome": "Menta",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       7,
+       18
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       7,
+       18
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      [
+       5,
+       8
+      ],
+      [
+       17,
+       20
+      ]
+     ],
+     "raccolta": [
+      [
+       7,
+       18
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "f",
+      "i"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [],
+     "trapianto": [
+      "i",
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "anni": "dal primo anno",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     30,
+     30
+    ],
+    "interfila": [
+     40,
+     40
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Taglia quando ti servono le foglie, da aprile a settembre: ricaccia anche se la tagli a terra. Non serve scaglionare.",
+    "varieta": [
+     {
+      "nome": "piperita",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/erbe/menta/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/menta-pianta-86004"
+   ]
+  },
+  "basilico": {
+   "nome": "Basilico",
+   "cal": {
+    "centro": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       20
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       20
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [
+      [
+       5,
+       8
+      ]
+     ],
+     "semCampo": [],
+     "trapianto": [
+      [
+       10,
+       12
+      ]
+     ],
+     "raccolta": [
+      [
+       9,
+       20
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "f"
+     ]
+    },
+    "nord": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [
+      "i"
+     ],
+     "semCampo": [],
+     "trapianto": [
+      "i"
+     ],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "trapianto",
+    "min": 40,
+    "max": 70,
+    "nota": "Nessuna fonte con i giorni.",
+    "certezza": "indicativo"
+   },
+   "spacing": {
+    "fila": [
+     20,
+     20
+    ],
+    "interfila": [
+     30,
+     30
+    ],
+    "certezza": "indicativo"
+   },
+   "continuita": {
+    "tipo": "taglio",
+    "testo": "Cima le piante e raccogli più volte: nel piano da luglio a inizio ottobre. La fonte non descrive semine scalari. Genovese e Greco a palla sono le varietà citate.",
+    "varieta": [
+     {
+      "nome": "Genovese",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Greco a palla",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/erbe/basilico/"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/basilico-pianta-24463"
+   ]
+  },
+  "patate": {
+   "nome": "Patate",
+   "cal": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       13
+      ]
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       13,
+       14
+      ]
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      [
+       5,
+       8
+      ]
+     ],
+     "trapianto": [],
+     "raccolta": [
+      [
+       11,
+       13
+      ]
+     ]
+    }
+   },
+   "calCert": {
+    "centro": {
+     "semProt": [],
+     "semCampo": [
+      "f"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "nord": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    },
+    "sud": {
+     "semProt": [],
+     "semCampo": [
+      "i"
+     ],
+     "trapianto": [],
+     "raccolta": [
+      "i"
+     ]
+    }
+   },
+   "giorni": {
+    "da": "semina",
+    "min": 70,
+    "max": 140,
+    "nota": "Dalla messa a dimora del tubero. Le cifre di un'altra fonte partono dall'emergenza.",
+    "certezza": "fonte"
+   },
+   "spacing": {
+    "fila": [
+     25,
+     30
+    ],
+    "interfila": [
+     80,
+     80
+    ],
+    "certezza": "fonte"
+   },
+   "continuita": {
+    "tipo": "varieta",
+    "testo": "Il piano ha una patata precoce: semina a marzo-aprile (Everest, Liseta, Marine) e raccogli a giugno-luglio; al Nord il letto si libera più tardi: semina nella seconda metà di aprile e raccogli a luglio. Una seconda semina a fine estate è possibile solo nelle zone calde e con varietà a ciclo breve, senza garanzie: è fuori piano, in alternativa. Per conservarle servono varietà da serbo (Inova, Mozart, Penelope), con cicli di 100-140 giorni contro i 70-90 delle novelle, anch'esse in alternativa; al buio tra 4 e 8 °C restano dormienti 70-120 giorni.",
+    "varieta": [
+     {
+      "nome": "Everest",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Liseta",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Marine",
+      "ciclo": "precoce",
+      "certezza": "fonte"
+     },
+     {
+      "nome": "Primura",
+      "ciclo": "precoce",
+      "certezza": "fonte",
+      "nota": "molto precoce, si conserva poco"
+     },
+     {
+      "nome": "Agata",
+      "ciclo": "precoce",
+      "certezza": "indicativo",
+      "nota": "dato di un riassunto di ricerca; si conserva poco"
+     },
+     {
+      "nome": "Inova",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da serbo",
+      "fuoriPiano": true
+     },
+     {
+      "nome": "Mozart",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da serbo",
+      "fuoriPiano": true
+     },
+     {
+      "nome": "Penelope",
+      "ciclo": "medio",
+      "cicloNoto": false,
+      "certezza": "fonte",
+      "nota": "da serbo",
+      "fuoriPiano": true
+     }
+    ],
+    "conserva": {
+     "come": "al buio, tra 4 e 8 °C",
+     "mesi": [
+      6,
+      11
+     ]
+    },
+    "giri": [
+     {
+      "tipo": "semina",
+      "quando": [
+       5,
+       8
+      ]
+     },
+     {
+      "tipo": "semina",
+      "quando": [
+       15,
+       18
+      ],
+      "fuoriPiano": true,
+      "nota": "solo zone calde, non garantita"
+     }
+    ],
+    "certezza": "fonte",
+    "fonte": [
+     "https://www.ortodacoltivare.it/ortaggi/patata/",
+     "https://www.ortodacoltivare.it/verdure/varieta/patate-semina.html",
+     "https://www.cosedicasa.com/casa-in-fiore/piante/patata-pianta-91355"
+    ]
+   },
+   "certezza": "indicativo",
+   "fonte": [
+    "https://www.cosedicasa.com/casa-in-fiore/piante/patata-pianta-91355"
+   ]
+  }
+ },
+ "tiles": [
+  {
+   "id": "L1-fave",
+   "group": "L",
+   "row": 1,
+   "crop": "fave",
+   "x": 0,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 12,
+   "from": -3,
+   "to": 9,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "usaAnno1": {
+    "semCampo": 1
+   },
+   "win": {
+    "nord": [
+     3,
+     12
+    ]
+   }
+  },
+  {
+   "id": "L1-piselli",
+   "group": "L",
+   "row": 1,
+   "crop": "piselli",
+   "x": 1.5,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 45,
+   "from": -3,
+   "to": 10,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "usaAnno1": {
+    "semCampo": 1
+   },
+   "win": {
+    "nord": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "L1-zucche",
+   "group": "L",
+   "row": 1,
+   "crop": "zucche",
+   "x": 0,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 2,
+   "from": 10,
+   "to": 22,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "staffetta": true,
+   "win": {
+    "nord": [
+     11,
+     22
+    ]
+   }
+  },
+  {
+   "id": "L1-meloni",
+   "group": "L",
+   "row": 1,
+   "crop": "meloni",
+   "x": 1.5,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 3,
+   "from": 11,
+   "to": 18,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "staffetta": true,
+   "win": {
+    "nord": [
+     11,
+     19
+    ]
+   }
+  },
+  {
+   "id": "L2-ceci",
+   "group": "L",
+   "row": 2,
+   "crop": "ceci",
+   "x": 0,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 30,
+   "from": 5,
+   "to": 14,
+   "usa": {
+    "semCampo": 1,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     7,
+     16
+    ]
+   }
+  },
+  {
+   "id": "L2-lenticchie",
+   "group": "L",
+   "row": 2,
+   "crop": "lenticchie",
+   "x": 1.5,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 100,
+   "from": 4,
+   "to": 14,
+   "usa": {
+    "semCampo": 1,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "L2-grano-saraceno",
+   "group": "L",
+   "row": 2,
+   "crop": "grano-saraceno",
+   "x": 0,
+   "y": 0,
+   "w": 3,
+   "h": 0.9,
+   "plants": 0,
+   "from": 15,
+   "to": 20,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "extra": true,
+   "win": {
+    "nord": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "L3-fagioli",
+   "group": "L",
+   "row": 3,
+   "crop": "fagioli",
+   "x": 0,
+   "y": 0,
+   "w": 1.8,
+   "h": 0.9,
+   "plants": 45,
+   "from": 8,
+   "to": 20,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     11,
+     22
+    ],
+    "sud": [
+     8,
+     20
+    ]
+   },
+   "turni": [
+    {
+     "id": "t1",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       9,
+       10
+      ],
+      "nord": [
+       11,
+       12
+      ],
+      "sud": [
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       12,
+       13
+      ],
+      "nord": [
+       14,
+       15
+      ],
+      "sud": [
+       12,
+       13
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "L3-arachidi",
+   "group": "L",
+   "row": 3,
+   "crop": "arachidi",
+   "x": 1.8,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 10,
+   "from": 9,
+   "to": 20,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "S1-lattuga-pri",
+   "group": "S",
+   "row": 1,
+   "crop": "lattuga",
+   "x": 0,
+   "y": 0,
+   "w": 3,
+   "h": 0.65,
+   "plants": 18,
+   "from": 5,
+   "to": 9,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     7,
+     10
+    ]
+   },
+   "turni": [
+    {
+     "id": "t1",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       5,
+       6
+      ],
+      "nord": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       7,
+       7
+      ],
+      "nord": [
+       8,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "S1-pomodori",
+   "group": "S",
+   "row": 1,
+   "crop": "pomodori",
+   "x": 0,
+   "y": 0,
+   "w": 3,
+   "h": 0.65,
+   "plants": 6,
+   "from": 10,
+   "to": 19,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     11,
+     20
+    ]
+   }
+  },
+  {
+   "id": "S1-basilico",
+   "group": "S",
+   "row": 1,
+   "crop": "basilico",
+   "x": 0,
+   "y": 0.65,
+   "w": 2.4,
+   "h": 0.25,
+   "plants": 8,
+   "from": 10,
+   "to": 19,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     11,
+     20
+    ]
+   }
+  },
+  {
+   "id": "S1-tagete",
+   "group": "S",
+   "row": 1,
+   "crop": "tagete",
+   "x": 2.4,
+   "y": 0.65,
+   "w": 0.6,
+   "h": 0.25,
+   "plants": 3,
+   "from": 10,
+   "to": 19,
+   "usa": {
+    "trapianto": 0
+   },
+   "extra": true,
+   "win": {
+    "nord": [
+     11,
+     20
+    ]
+   }
+  },
+  {
+   "id": "S2-melanzane",
+   "group": "S",
+   "row": 2,
+   "crop": "melanzane",
+   "x": 0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 3,
+   "from": 10,
+   "to": 20,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "S2-peperoni",
+   "group": "S",
+   "row": 2,
+   "crop": "peperoni",
+   "x": 1.2,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 4,
+   "from": 10,
+   "to": 20,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "S2-peperoncini",
+   "group": "S",
+   "row": 2,
+   "crop": "peperoncini",
+   "x": 2.4,
+   "y": 0,
+   "w": 0.6,
+   "h": 0.9,
+   "plants": 2,
+   "from": 10,
+   "to": 20,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "S3-patate",
+   "group": "S",
+   "row": 3,
+   "crop": "patate",
+   "x": 0,
+   "y": 0,
+   "w": 3,
+   "h": 0.9,
+   "plants": 14,
+   "from": 5,
+   "to": 13,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     8,
+     18
+    ]
+   }
+  },
+  {
+   "id": "S3-grano-saraceno",
+   "group": "S",
+   "row": 3,
+   "crop": "grano-saraceno",
+   "x": 0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 0,
+   "from": 14,
+   "to": 19,
+   "usa": {
+    "semCampo": 1,
+    "raccolta": 1
+   },
+   "extra": true,
+   "win": {
+    "nord": [
+     19,
+     21
+    ]
+   }
+  },
+  {
+   "id": "S3-lattuga-aut",
+   "group": "S",
+   "row": 3,
+   "crop": "lattuga",
+   "x": 1.2,
+   "y": 0,
+   "w": 1.8,
+   "h": 0.9,
+   "plants": 15,
+   "from": 19,
+   "to": 22,
+   "usa": {
+    "semProt": 1,
+    "trapianto": 1,
+    "raccolta": 1
+   },
+   "turni": [
+    {
+     "id": "t1",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       19,
+       19
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       20,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "R1-spinaci-pri",
+   "group": "R",
+   "row": 1,
+   "crop": "spinaci",
+   "x": 0,
+   "y": 0,
+   "w": 1.5,
+   "h": 0.9,
+   "plants": 45,
+   "from": 4,
+   "to": 9,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "id": "R1-rucola",
+   "group": "R",
+   "row": 1,
+   "crop": "rucola",
+   "x": 1.5,
+   "y": 0,
+   "w": 1,
+   "h": 0.9,
+   "plants": 0,
+   "from": 5,
+   "to": 9,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R1-prezzemolo",
+   "group": "R",
+   "row": 1,
+   "crop": "prezzemolo",
+   "x": 2.5,
+   "y": 0,
+   "w": 0.5,
+   "h": 0.9,
+   "plants": 8,
+   "from": 6,
+   "to": 20,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R1-patate-dolci",
+   "group": "R",
+   "row": 1,
+   "crop": "patate-dolci",
+   "x": 0,
+   "y": 0,
+   "w": 2.5,
+   "h": 0.9,
+   "plants": 7,
+   "from": 10,
+   "to": 20,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "win": {
+    "nord": [
+     11,
+     20
+    ]
+   }
+  },
+  {
+   "id": "R2-carote",
+   "group": "R",
+   "row": 2,
+   "crop": "carote",
+   "x": 0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 80,
+   "from": 5,
+   "to": 22,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "turni": [
+    {
+     "id": "t1",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       5,
+       8
+      ],
+      "nord": [
+       7,
+       10
+      ],
+      "sud": [
+       5,
+       8
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "quota": 0.5,
+     "avvio": {
+      "centro": [
+       13,
+       16
+      ],
+      "nord": [
+       14,
+       16
+      ],
+      "sud": [
+       15,
+       18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "R2-bietola",
+   "group": "R",
+   "row": 2,
+   "crop": "bietola",
+   "x": 1.2,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.9,
+   "plants": 8,
+   "from": 6,
+   "to": 23,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R2-sedano",
+   "group": "R",
+   "row": 2,
+   "crop": "sedano",
+   "x": 2.1,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.9,
+   "plants": 8,
+   "from": 9,
+   "to": 21,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R3-aglio",
+   "group": "R",
+   "row": 3,
+   "crop": "aglio",
+   "x": 0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 35,
+   "from": -3,
+   "to": 14,
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   },
+   "usaAnno1": {
+    "semCampo": 1
+   },
+   "win": {
+    "nord": [
+     3,
+     16
+    ]
+   }
+  },
+  {
+   "id": "R3-cipolle",
+   "group": "R",
+   "row": 3,
+   "crop": "cipolle",
+   "x": 1.2,
+   "y": 0,
+   "w": 1.8,
+   "h": 0.9,
+   "plants": 42,
+   "from": 5,
+   "to": 16,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R3-finocchi",
+   "group": "R",
+   "row": 3,
+   "crop": "finocchi",
+   "x": 0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.9,
+   "plants": 10,
+   "from": 17,
+   "to": 24,
+   "usa": {
+    "semProt": 0,
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "R3-spinaci-aut",
+   "group": "R",
+   "row": 3,
+   "crop": "spinaci",
+   "x": 1.2,
+   "y": 0,
+   "w": 1.8,
+   "h": 0.9,
+   "plants": 55,
+   "from": 17,
+   "to": 24,
+   "usa": {
+    "semCampo": 1,
+    "raccolta": 1
+   },
+   "estendibileA": 30
+  }
+ ],
+ "perennials": [
+  {
+   "id": "P1-topinambur",
+   "crop": "topinambur",
+   "primoRaccolto": 1,
+   "primoRaccoltoCertezza": "indicativo",
+   "usa": {
+    "semCampo": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "P2-carciofi",
+   "crop": "carciofi",
+   "primoRaccolto": 2,
+   "primoRaccoltoCertezza": "indicativo",
+   "usa": {
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "usaAnno1": {
+    "trapianto": 1
+   }
+  },
+  {
+   "id": "P3-asparagi",
+   "crop": "asparagi",
+   "primoRaccolto": 3,
+   "primoRaccoltoCertezza": "fonte",
+   "usa": {
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "P4-menta",
+   "crop": "menta",
+   "primoRaccolto": 1,
+   "primoRaccoltoCertezza": "indicativo",
+   "usa": {
+    "trapianto": 0,
+    "raccolta": 0
+   }
+  },
+  {
+   "id": "P5-fragole",
+   "crop": "fragole",
+   "primoRaccolto": 1,
+   "primoRaccoltoCertezza": "indicativo",
+   "usa": {
+    "trapianto": 0,
+    "raccolta": 0
+   },
+   "usaAnno1": {
+    "trapianto": 1
+   }
+  }
+ ],
+ "piante": [
+  {
+   "id": "vite",
+   "nome": "Vite"
+  },
+  {
+   "id": "fico",
+   "nome": "Fico"
+  }
+ ],
+ "malattie": [
+  {
+   "id": "m-peronospora-solanacee",
+   "nome": "Peronospora (pomodori, patate, melanzane)",
+   "tipo": "fungo",
+   "colture": [
+    "pomodori",
+    "patate",
+    "melanzane"
+   ],
+   "sintomi": "Macchie scure e oleose sulle foglie, muffa biancastra sotto, frutti e tuberi che marciscono.",
+   "favorita": "Tempo umido e fresco, foglie bagnate a lungo.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Bagna solo al piede, al mattino, togli le foglie basse, elimina subito le piante colpite. Come ultimo passo valuta un trattamento preventivo (vedi azione collegata).",
+   "certezza": "indicativo",
+   "fonte": "https://www.corteva.com/it/Agronomia/agronomia0071.html"
+  },
+  {
+   "id": "m-alternariosi",
+   "nome": "Alternariosi",
+   "tipo": "fungo",
+   "colture": [
+    "patate",
+    "carote",
+    "rucola",
+    "prezzemolo",
+    "finocchi",
+    "sedano",
+    "spinaci"
+   ],
+   "sintomi": "Macchie tonde con anelli concentrici su foglie e fusti.",
+   "favorita": "Alternanza di umido e caldo, residui infetti nel terreno.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Rotazione, residui asportati, irrigazione senza bagnare le foglie.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-foglia",
+   "nome": "Peronospora degli ortaggi a foglia",
+   "tipo": "fungo",
+   "colture": [
+    "spinaci",
+    "bietola",
+    "lattuga",
+    "rucola"
+   ],
+   "sintomi": "Macchie gialle sopra, muffa grigio-violacea sotto la foglia. Nella rucola può arrivare dal seme.",
+   "favorita": "Primavera e autunno umidi e freschi, semine troppo fitte.",
+   "rischio": {
+    "centro": [
+     5,
+     10
+    ]
+   },
+   "cosaFare": "Semi sani, file diradate, foglie asciutte, via le piante colpite.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-bulbi",
+   "nome": "Peronospora di cipolle e aglio",
+   "tipo": "fungo",
+   "colture": [
+    "cipolle",
+    "aglio"
+   ],
+   "sintomi": "Foglie che ingialliscono dalla punta con velo violaceo.",
+   "favorita": "Umidità persistente e notti fresche in primavera.",
+   "rischio": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "cosaFare": "Rotazione lunga, terreno drenato, file ariose.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-cucurbiti",
+   "nome": "Peronospora delle cucurbitacee",
+   "tipo": "fungo",
+   "colture": [
+    "meloni",
+    "zucche"
+   ],
+   "sintomi": "Macchie gialle angolari sulle foglie, muffa sotto.",
+   "favorita": "Estate umida, rugiada prolungata.",
+   "rischio": {
+    "centro": [
+     12,
+     18
+    ]
+   },
+   "cosaFare": "Irrigazione al piede, spazio tra le piante, foglie asciutte.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-basilico",
+   "nome": "Peronospora del basilico",
+   "tipo": "fungo",
+   "colture": [
+    "basilico"
+   ],
+   "sintomi": "Foglie gialle con muffa grigia sotto.",
+   "favorita": "Umidità alta e poca aria.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Semi sani, spazio, annaffiare al mattino al piede; elimina le piante colpite.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-piselli",
+   "nome": "Peronospora e Ascochyta di piselli e fave",
+   "tipo": "fungo",
+   "colture": [
+    "piselli",
+    "fave"
+   ],
+   "sintomi": "Macchie sulle foglie e sui baccelli, muffa grigia.",
+   "favorita": "Primavere piovose.",
+   "rischio": {
+    "centro": [
+     7,
+     10
+    ]
+   },
+   "cosaFare": "Rotazione, semi sani, residui asportati.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-mal-bianco",
+   "nome": "Mal bianco (oidio)",
+   "tipo": "fungo",
+   "colture": [
+    "meloni",
+    "zucche",
+    "piselli",
+    "prezzemolo",
+    "fragole",
+    "carote",
+    "topinambur",
+    "bietola"
+   ],
+   "sintomi": "Polvere bianca sulle foglie.",
+   "favorita": "Tempo caldo e asciutto di giorno, umido di notte.",
+   "rischio": {
+    "centro": [
+     13,
+     18
+    ]
+   },
+   "cosaFare": "Spazio, aria, pochi concimi azotati; togli le foglie colpite. Se serve valuta un trattamento (vedi azione).",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-botrite",
+   "nome": "Muffa grigia (botrite)",
+   "tipo": "fungo",
+   "colture": [
+    "fave",
+    "peperoni",
+    "peperoncini",
+    "melanzane",
+    "fragole",
+    "lattuga",
+    "rucola",
+    "cipolle",
+    "aglio",
+    "carciofi"
+   ],
+   "sintomi": "Muffa grigia e marciume su fiori, frutti e foglie.",
+   "favorita": "Umidità elevata, ferite, aria ferma.",
+   "rischio": {
+    "centro": [
+     9,
+     14
+    ]
+   },
+   "cosaFare": "Pacciamatura pulita, via i frutti marci, piante ariose.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-sclerotinia",
+   "nome": "Marciume bianco (Sclerotinia)",
+   "tipo": "fungo",
+   "colture": [
+    "ceci",
+    "lattuga",
+    "rucola",
+    "carote",
+    "prezzemolo",
+    "finocchi",
+    "sedano"
+   ],
+   "sintomi": "Muffa bianca cotonosa e sclerozi neri alla base.",
+   "favorita": "Terreno pesante, umido, fresco.",
+   "rischio": {
+    "centro": [
+     5,
+     10
+    ]
+   },
+   "cosaFare": "Rotazione lunga, drenaggio, piante ariose.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-ruggine",
+   "nome": "Ruggine",
+   "tipo": "fungo",
+   "colture": [
+    "fagioli",
+    "fave",
+    "ceci",
+    "aglio",
+    "cipolle",
+    "asparagi"
+   ],
+   "sintomi": "Pustole arancio o brunastre sulle foglie.",
+   "favorita": "Umidità e temperature miti.",
+   "rischio": {
+    "centro": [
+     11,
+     16
+    ]
+   },
+   "cosaFare": "Rotazione, residui asportati, spazio.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-ruggine-menta",
+   "nome": "Ruggine della menta",
+   "tipo": "fungo",
+   "colture": [
+    "menta"
+   ],
+   "sintomi": "Pustole arancio sul rovescio delle foglie.",
+   "favorita": "Primavera e autunno umidi.",
+   "rischio": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "cosaFare": "Taglia ed elimina le parti colpite (fonte britannica, RHS).",
+   "certezza": "fonte",
+   "fonte": "https://www.rhs.org.uk/disease/mint-rust"
+  },
+  {
+   "id": "m-septoriosi",
+   "nome": "Septoriosi",
+   "tipo": "fungo",
+   "colture": [
+    "prezzemolo",
+    "sedano",
+    "finocchi"
+   ],
+   "sintomi": "Piccole macchie brune con puntini scuri.",
+   "favorita": "Foglie bagnate a lungo.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Foglie asciutte, rotazione, semi sani.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-cercospora",
+   "nome": "Cercospora",
+   "tipo": "fungo",
+   "colture": [
+    "spinaci",
+    "bietola"
+   ],
+   "sintomi": "Macchie tonde grigie con bordo scuro.",
+   "favorita": "Caldo umido.",
+   "rischio": {
+    "centro": [
+     13,
+     18
+    ]
+   },
+   "cosaFare": "Rotazione, residui asportati.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-marciumi-colletto",
+   "nome": "Marciumi del colletto e delle radici",
+   "tipo": "fungo",
+   "colture": [
+    "peperoni",
+    "peperoncini",
+    "melanzane",
+    "lattuga",
+    "fagioli",
+    "carciofi",
+    "asparagi",
+    "finocchi",
+    "carote",
+    "spinaci",
+    "sedano",
+    "basilico",
+    "fragole",
+    "zucche"
+   ],
+   "sintomi": "Piantine che appassiscono, base molle o scura.",
+   "favorita": "Terreno asfittico, ristagni, semine fitte.",
+   "rischio": {
+    "centro": [
+     10,
+     16
+    ]
+   },
+   "cosaFare": "Drenaggio, niente ristagni, piantine sane, rotazione.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-appassimenti-vascolari",
+   "nome": "Fusariosi e verticillosi",
+   "tipo": "fungo",
+   "colture": [
+    "cipolle",
+    "melanzane",
+    "carciofi",
+    "asparagi",
+    "basilico"
+   ],
+   "sintomi": "Appassimento di foglie e rami, ingiallimento da un lato.",
+   "favorita": "Terreno infetto, caldo.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Rotazione lunga, piante sane.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-batteriosi",
+   "nome": "Batteriosi",
+   "tipo": "batterio",
+   "colture": [
+    "fagioli",
+    "piselli",
+    "cipolle",
+    "peperoni",
+    "zucche",
+    "sedano",
+    "patate"
+   ],
+   "sintomi": "Macchie acquose o necrotiche, marciumi molli.",
+   "favorita": "Piogge battenti, umidità.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Semi e piantine sani, niente lavori a foglie bagnate.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-virus",
+   "nome": "Virosi (mosaici)",
+   "tipo": "virus",
+   "colture": [
+    "piselli",
+    "fave",
+    "spinaci",
+    "zucche",
+    "carciofi"
+   ],
+   "sintomi": "Foglie variegate, deformi, crescita stentata.",
+   "favorita": "Trasmesse da afidi.",
+   "rischio": {
+    "centro": [
+     7,
+     14
+    ]
+   },
+   "cosaFare": "Controllo degli afidi, estirpa le piante colpite.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-afidi",
+   "nome": "Afidi",
+   "tipo": "insetto",
+   "colture": [
+    "fave",
+    "piselli",
+    "lattuga",
+    "rucola"
+   ],
+   "sintomi": "Colonie di insetti verdi o neri su germogli, foglie accartocciate.",
+   "favorita": "Primavera mite.",
+   "rischio": {
+    "centro": [
+     6,
+     12
+    ]
+   },
+   "cosaFare": "Controllo settimanale, getto d'acqua, proteggi gli insetti utili.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-dorifora",
+   "nome": "Dorifora",
+   "tipo": "insetto",
+   "colture": [
+    "patate",
+    "melanzane"
+   ],
+   "sintomi": "Larve rossastre e adulti striati che mangiano le foglie.",
+   "favorita": "Maggio-agosto (mesi non confermati da fonte).",
+   "rischio": {
+    "centro": [
+     10,
+     16
+    ]
+   },
+   "cosaFare": "Elimina a mano adulti, uova e larve.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-piralide",
+   "nome": "Piralide del mais",
+   "tipo": "insetto",
+   "colture": [
+    "peperoni",
+    "peperoncini"
+   ],
+   "sintomi": "Gallerie nei frutti e nei fusti.",
+   "favorita": "Generazioni a metà giugno e tra metà luglio e metà agosto.",
+   "rischio": {
+    "centro": [
+     9,
+     16
+    ]
+   },
+   "cosaFare": "Reti entro inizio maggio, trappole da metà maggio.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-mosca-carota",
+   "nome": "Mosca della carota",
+   "tipo": "insetto",
+   "colture": [
+    "carote"
+   ],
+   "sintomi": "Gallerie nelle radici, foglie rosse.",
+   "favorita": "Primavera e fine estate.",
+   "rischio": {
+    "centro": [
+     9,
+     14
+    ]
+   },
+   "cosaFare": "Rete antinsetto, semine non troppo fitte.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-mosca-cipolla",
+   "nome": "Mosca della cipolla",
+   "tipo": "insetto",
+   "colture": [
+    "cipolle"
+   ],
+   "sintomi": "Larve nei bulbi, piante gialle.",
+   "favorita": "Primavera umida.",
+   "rischio": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "cosaFare": "Rete antinsetto, rotazione.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-mosca-semi",
+   "nome": "Mosca dei semi (Delia platura)",
+   "tipo": "insetto",
+   "colture": [
+    "fagioli",
+    "asparagi"
+   ],
+   "sintomi": "Semi o germogli bucati, piantine mancanti.",
+   "favorita": "Terreno ricco di sostanza organica fresca.",
+   "rischio": {
+    "centro": [
+     9,
+     14
+    ]
+   },
+   "cosaFare": "Semina in terreno caldo, niente letame fresco.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-elateridi",
+   "nome": "Elateridi (ferretti)",
+   "tipo": "insetto",
+   "colture": [
+    "patate"
+   ],
+   "sintomi": "Gallerie sottili nei tuberi.",
+   "favorita": "Prati dissodati da poco.",
+   "rischio": {
+    "centro": [
+     11,
+     13
+    ]
+   },
+   "cosaFare": "Rotazione, lavorazione del suolo.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-tignola",
+   "nome": "Tignola della patata",
+   "tipo": "insetto",
+   "colture": [
+    "patate"
+   ],
+   "sintomi": "Gallerie nei tuberi e nelle foglie.",
+   "favorita": "Estate calda.",
+   "rischio": {
+    "centro": [
+     11,
+     14
+    ]
+   },
+   "cosaFare": "Rincalza, raccolta tempestiva.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-nematodi",
+   "nome": "Nematodi galligeni",
+   "tipo": "nematode",
+   "colture": [
+    "peperoni",
+    "peperoncini"
+   ],
+   "sintomi": "Galle sulle radici, crescita stentata.",
+   "favorita": "Terreno sabbioso e caldo.",
+   "rischio": {
+    "centro": [
+     11,
+     16
+    ]
+   },
+   "cosaFare": "Solarizzazione giugno-agosto per almeno 50 giorni, rotazione.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-ditylenchus",
+   "nome": "Nematode dell'aglio (Ditylenchus)",
+   "tipo": "nematode",
+   "colture": [
+    "aglio"
+   ],
+   "sintomi": "Bulbi molli e spaccati.",
+   "favorita": "Terreno infetto, bulbilli contaminati.",
+   "rischio": {
+    "centro": [
+     3,
+     14
+    ]
+   },
+   "cosaFare": "Bulbilli sani, rotazione lunga.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-altiche",
+   "nome": "Altiche",
+   "tipo": "insetto",
+   "colture": [
+    "rucola"
+   ],
+   "sintomi": "Piccoli fori tondi sulle foglie.",
+   "favorita": "Primavera secca.",
+   "rischio": {
+    "centro": [
+     5,
+     10
+    ]
+   },
+   "cosaFare": "Rete antinsetto, irrigazione regolare.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-macchia-bruna-topinambur",
+   "nome": "Macchia bruna e marciumi del topinambur",
+   "tipo": "fungo",
+   "colture": [
+    "topinambur"
+   ],
+   "sintomi": "Macchie brune sulle foglie, tuberi molli.",
+   "favorita": "Umidità.",
+   "rischio": {
+    "centro": [
+     11,
+     18
+    ]
+   },
+   "cosaFare": "Spazio tra le piante, buon drenaggio.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-vaiolatura-fragola",
+   "nome": "Vaiolatura e Phytophthora della fragola",
+   "tipo": "fungo",
+   "colture": [
+    "fragole"
+   ],
+   "sintomi": "Macchiette rosse-viola sulle foglie; appassimento improvviso.",
+   "favorita": "Primavera umida, ristagni.",
+   "rischio": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "cosaFare": "Pulisci le piante svernate entro inizio aprile, drenaggio.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-ramularia-carciofo",
+   "nome": "Ramularia e marciumi del carciofo",
+   "tipo": "fungo",
+   "colture": [
+    "carciofi"
+   ],
+   "sintomi": "Macchie grigie sulle foglie, base molle.",
+   "favorita": "Autunno e primavera umidi.",
+   "rischio": {
+    "centro": [
+     17,
+     24
+    ]
+   },
+   "cosaFare": "Pulizia dei residui, drenaggio.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-cancro-gommoso",
+   "nome": "Cancro gommoso",
+   "tipo": "fungo",
+   "colture": [
+    "meloni"
+   ],
+   "sintomi": "Cancri sul fusto con essudato gommoso.",
+   "favorita": "Umidità, ferite.",
+   "rischio": {
+    "centro": [
+     12,
+     18
+    ]
+   },
+   "cosaFare": "Evita ferite, piante ariose.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-mal-vinato",
+   "nome": "Mal vinato (Rhizoctonia)",
+   "tipo": "fungo",
+   "colture": [
+    "asparagi"
+   ],
+   "sintomi": "Radici con feltro violaceo.",
+   "favorita": "Terreno pesante.",
+   "rischio": {
+    "centro": [
+     6,
+     14
+    ]
+   },
+   "cosaFare": "Drenaggio, terreno sano.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-marciume-apicale",
+   "nome": "Marciume apicale (fisiopatia)",
+   "tipo": "fisiopatia",
+   "colture": [
+    "pomodori",
+    "peperoni",
+    "melanzane"
+   ],
+   "sintomi": "Macchia nera e secca all'apice del frutto.",
+   "favorita": "Irregolarità di acqua.",
+   "rischio": {
+    "centro": [
+     13,
+     18
+    ]
+   },
+   "cosaFare": "Irrigazione regolare e pacciamatura.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-peronospora-vite",
+   "nome": "Peronospora della vite",
+   "tipo": "fungo",
+   "colture": [],
+   "piante": [
+    "vite"
+   ],
+   "sintomi": "Macchie oleose sulle foglie, muffa bianca sotto, grappoli rovinati.",
+   "favorita": "Primavera umida, dal germogliamento.",
+   "rischio": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "cosaFare": "Foglie asciutte, aria, vigoria equilibrata. Come ultimo passo valuta un trattamento preventivo.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-oidio-vite",
+   "nome": "Oidio della vite",
+   "tipo": "fungo",
+   "colture": [],
+   "piante": [
+    "vite"
+   ],
+   "sintomi": "Polvere bianca su foglie e grappoli.",
+   "favorita": "Tempo caldo e asciutto, ombra.",
+   "rischio": {
+    "centro": [
+     5,
+     12
+    ]
+   },
+   "cosaFare": "Aria e luce, potatura equilibrata.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-esca-vite",
+   "nome": "Mal dell'esca",
+   "tipo": "fungo",
+   "colture": [],
+   "piante": [
+    "vite"
+   ],
+   "sintomi": "Foglie tigrate, deperimento della vite.",
+   "favorita": "Ferite di potatura grandi.",
+   "rischio": {
+    "centro": [
+     23,
+     28
+    ]
+   },
+   "cosaFare": "Tagli piccoli, attrezzi disinfettati, pota per ultime le viti malate.",
+   "certezza": "indicativo"
+  },
+  {
+   "id": "m-ruggine-botrite-fico",
+   "nome": "Ruggine e muffa grigia del fico",
+   "tipo": "fungo",
+   "colture": [],
+   "piante": [
+    "fico"
+   ],
+   "sintomi": "Macchie arancio sulle foglie, marciume dei frutti.",
+   "favorita": "Umidità, frutti caduti lasciati a terra.",
+   "rischio": {
+    "centro": [
+     13,
+     18
+    ]
+   },
+   "cosaFare": "Togli i frutti caduti, pacciama, concima in modo equilibrato.",
+   "certezza": "fonte",
+   "fonte": "https://www.cosedicasa.com/casa-in-fiore/piante/fico-pianta-74750"
+  },
+  {
+   "id": "m-cocciniglia-fico",
+   "nome": "Cocciniglia del fico",
+   "tipo": "insetto",
+   "colture": [],
+   "piante": [
+    "fico"
+   ],
+   "sintomi": "Patina appiccicosa e insetti sui rami.",
+   "favorita": "Da maggio (uova aprile-maggio, neanidi maggio-giugno).",
+   "rischio": {
+    "centro": [
+     9,
+     12
+    ]
+   },
+   "cosaFare": "Controllo dei rami, rimozione manuale.",
+   "certezza": "fonte",
+   "fonte": "https://www.cosedicasa.com/casa-in-fiore/piante/fico-pianta-74750"
+  },
+  {
+   "id": "m-batteriosi-fico",
+   "nome": "Batteriosi del fico (Xanthomonas)",
+   "tipo": "batterio",
+   "colture": [],
+   "piante": [
+    "fico"
+   ],
+   "sintomi": "Macchie sulle foglie e sui frutti.",
+   "favorita": "Tutto l'anno.",
+   "rischio": {
+    "centro": [
+     1,
+     24
+    ]
+   },
+   "cosaFare": "Attrezzi puliti, evita ferite.",
+   "certezza": "indicativo"
+  }
+ ],
+ "azioni": [
+  {
+   "id": "az-compost-solanacee",
+   "categoria": "concime",
+   "testo": "Distribuisci compost maturo sul letto di pomodori, melanzane e peperoni prima del trapianto.",
+   "perche": "Le solanacee sono affamate; il compost maturo nutre senza bruciare le radici.",
+   "colture": [
+    "pomodori",
+    "melanzane",
+    "peperoni",
+    "peperoncini"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     9
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-compost-cucurbiti",
+   "categoria": "concime",
+   "testo": "Metti compost maturo o letame ben decomposto nelle buche di zucche e meloni.",
+   "perche": "Sono colture che richiedono molta sostanza organica.",
+   "colture": [
+    "zucche",
+    "meloni"
+   ],
+   "finestra": {
+    "centro": [
+     8,
+     10
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-pacciamatura-estate",
+   "categoria": "pacciamatura",
+   "testo": "Stendi paglia o sfalci secchi attorno alle colture da frutto.",
+   "perche": "Tiene l'umidità, riduce le erbacce e i salti d'acqua.",
+   "colture": [
+    "pomodori",
+    "peperoni",
+    "melanzane",
+    "peperoncini",
+    "zucche",
+    "meloni"
+   ],
+   "finestra": {
+    "centro": [
+     10,
+     12
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-irrigazione-estate",
+   "categoria": "acqua",
+   "testo": "Innaffia di mattina al piede, poco e regolare, senza bagnare le foglie.",
+   "perche": "Evita malattie fungine e crepe nei frutti.",
+   "colture": [
+    "pomodori",
+    "peperoni",
+    "melanzane",
+    "peperoncini",
+    "zucche",
+    "meloni",
+    "fagioli"
+   ],
+   "finestra": {
+    "centro": [
+     11,
+     17
+    ]
+   },
+   "freq": "mese",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-sospendi-acqua-bulbi",
+   "categoria": "acqua",
+   "testo": "Sospendi l'irrigazione quando i bulbi sono fatti e le foglie cominciano a piegarsi.",
+   "perche": "Bulbi più duri e che si conservano meglio.",
+   "colture": [
+    "cipolle",
+    "aglio",
+    "ceci"
+   ],
+   "finestra": {
+    "centro": [
+     11,
+     13
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-umidita-carote",
+   "categoria": "acqua",
+   "testo": "Tieni il terreno uniformemente umido durante la crescita delle radici.",
+   "perche": "L'alternanza secco-bagnato fa spaccare le carote.",
+   "colture": [
+    "carote"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     16
+    ]
+   },
+   "freq": "mese",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-controllo-dorifora",
+   "categoria": "controllo",
+   "testo": "Ispeziona due volte la settimana le foglie di patate e melanzane e schiaccia uova e larve.",
+   "perche": "Intervenendo presto si evitano trattamenti.",
+   "colture": [
+    "patate",
+    "melanzane"
+   ],
+   "previene": [
+    "m-dorifora"
+   ],
+   "finestra": {
+    "centro": [
+     10,
+     16
+    ]
+   },
+   "freq": "mese",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-tutori",
+   "categoria": "preparazione",
+   "testo": "Pianta i tutori prima di mettere a dimora pomodori e peperoni.",
+   "perche": "Si evita di ferire le radici più tardi.",
+   "colture": [
+    "pomodori",
+    "peperoni",
+    "melanzane"
+   ],
+   "finestra": {
+    "centro": [
+     9,
+     10
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-rete-piselli",
+   "categoria": "preparazione",
+   "testo": "Monta la rete o i rami per i rampicanti prima che i piselli superino i 10 cm.",
+   "perche": "I piselli si arrampicano con i viticci.",
+   "colture": [
+    "piselli"
+   ],
+   "finestra": {
+    "centro": [
+     5,
+     6
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-rete-meloni",
+   "categoria": "preparazione",
+   "testo": "Riutilizza la rete dei piselli per far salire i meloni.",
+   "perche": "Meno spazio e frutti più puliti.",
+   "colture": [
+    "meloni"
+   ],
+   "finestra": {
+    "centro": [
+     10,
+     12
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-nasturzio-semi",
+   "categoria": "preparazione",
+   "gruppo": "semina",
+   "testo": "Metti i semi di nasturzio alle due estremità dell'aiuola dei legumi, accanto a zucche e meloni.",
+   "perche": "Fiori e foglie si mangiano; l'effetto sulle altre colture è tradizione.",
+   "colture": [
+    "zucche",
+    "meloni"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     10
+    ],
+    "nord": [
+     9,
+     10
+    ],
+    "sud": [
+     5,
+     8
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fragole-f1",
+   "categoria": "preparazione",
+   "testo": "Rinnova il modulo F1 delle fragole con stoloni giovani.",
+   "perche": "Le piante vecchie producono meno.",
+   "colture": [
+    "fragole"
+   ],
+   "finestra": {
+    "centro": [
+     17,
+     18
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "anni": {
+    "da": 2,
+    "ogni": 3
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fragole-f2",
+   "categoria": "preparazione",
+   "testo": "Rinnova il modulo F2 delle fragole con stoloni giovani.",
+   "perche": "Le piante vecchie producono meno.",
+   "colture": [
+    "fragole"
+   ],
+   "finestra": {
+    "centro": [
+     17,
+     18
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "anni": {
+    "da": 3,
+    "ogni": 3
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fragole-f3",
+   "categoria": "preparazione",
+   "testo": "Rinnova il modulo F3 delle fragole con stoloni giovani.",
+   "perche": "Le piante vecchie producono meno.",
+   "colture": [
+    "fragole"
+   ],
+   "finestra": {
+    "centro": [
+     17,
+     18
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "anni": {
+    "da": 4,
+    "ogni": 3
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fragole-paglia",
+   "categoria": "pacciamatura",
+   "testo": "Stendi uno strato di paglia sotto le fragole in fioritura.",
+   "perche": "I frutti non toccano il terreno e restano puliti.",
+   "colture": [
+    "fragole"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     8
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-carciofi-gelo",
+   "categoria": "preparazione",
+   "testo": "Copri le piante di carciofo con paglia o tessuto prima del freddo forte.",
+   "perche": "Protegge dal gelo.",
+   "colture": [
+    "carciofi"
+   ],
+   "finestra": {
+    "centro": [
+     21,
+     23
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-carciofi-rinnovo",
+   "categoria": "preparazione",
+   "testo": "Rinnova le piante dai carducci dopo 4-5 anni, una pianta alla volta.",
+   "perche": "Le piante perdono vigore dopo qualche anno.",
+   "colture": [
+    "carciofi"
+   ],
+   "finestra": {
+    "centro": [
+     17,
+     18
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "anni": {
+    "da": 5,
+    "ogni": 5
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-topinambur-barriera",
+   "categoria": "controllo",
+   "testo": "Controlla che la barriera del topinambur contenga bene i tuberi.",
+   "perche": "Il topinambur invade facilmente.",
+   "colture": [
+    "topinambur"
+   ],
+   "finestra": {
+    "centro": [
+     5,
+     6
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-topinambur-tuberi",
+   "categoria": "controllo",
+   "testo": "Elimina i tuberi sfuggiti fuori dall'area dedicata.",
+   "perche": "Evita ricacci indesiderati.",
+   "colture": [
+    "topinambur"
+   ],
+   "finestra": {
+    "centro": [
+     3,
+     4
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-grano-saraceno-residui",
+   "categoria": "preparazione",
+   "testo": "Interra i residui del grano saraceno falciato.",
+   "perche": "Arricchisce il terreno prima della coltura successiva.",
+   "extras": [
+    "grano-saraceno"
+   ],
+   "finestra": {
+    "centro": [
+     19,
+     22
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-essiccazione",
+   "categoria": "preparazione",
+   "testo": "Fai seccare aglio e cipolle all'ombra, in luogo ventilato, prima di conservarli.",
+   "perche": "Una buona essiccazione evita muffe.",
+   "colture": [
+    "aglio",
+    "cipolle"
+   ],
+   "finestra": {
+    "centro": [
+     11,
+     15
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-stagionatura",
+   "categoria": "preparazione",
+   "testo": "Lascia stagionare zucche e patate dolci al caldo e all'asciutto per qualche giorno.",
+   "perche": "La buccia si indurisce e la dolcezza aumenta.",
+   "colture": [
+    "zucche",
+    "patate-dolci"
+   ],
+   "finestra": {
+    "centro": [
+     17,
+     20
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-rincalzo",
+   "categoria": "preparazione",
+   "testo": "Rincalza le patate con terra man mano che crescono.",
+   "perche": "Protegge i tuberi dal sole.",
+   "colture": [
+    "patate"
+   ],
+   "previene": [
+    "m-tignola",
+    "m-elateridi"
+   ],
+   "finestra": {
+    "centro": [
+     9,
+     12
+    ],
+    "nord": [
+     11,
+     14
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-rincalzo-arachidi",
+   "categoria": "preparazione",
+   "testo": "Rincalza le arachidi con terra dopo la fioritura.",
+   "perche": "I frutti maturano sotto terra.",
+   "colture": [
+    "arachidi"
+   ],
+   "finestra": {
+    "centro": [
+     14,
+     17
+    ],
+    "nord": [
+     15,
+     18
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-rincalzo-finocchi",
+   "categoria": "preparazione",
+   "testo": "Rincalza i finocchi con terra quando il bulbo ingrossa.",
+   "perche": "Imbianca il bulbo e lo tiene tenero.",
+   "colture": [
+    "finocchi"
+   ],
+   "finestra": {
+    "centro": [
+     19,
+     22
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-rotazione",
+   "categoria": "prevenzione",
+   "testo": "Rispetta la rotazione: non rimettere nello stesso letto la stessa famiglia (solanacee, cucurbitacee, ombrellifere) prima di tre anni. Gli intervalli indicati da fonti professionali sono spesso più lunghi (peperone 4 anni, melone 1 anno su 4, asparago 6 anni): il nostro piano di 3 anni è un compromesso per l'orto di casa.",
+   "perche": "Molti funghi e nematodi vivono nel terreno e aspettano la stessa coltura.",
+   "previene": [
+    "m-sclerotinia",
+    "m-appassimenti-vascolari",
+    "m-marciumi-colletto",
+    "m-nematodi",
+    "m-ditylenchus",
+    "m-elateridi",
+    "m-ruggine",
+    "m-alternariosi",
+    "m-batteriosi",
+    "m-septoriosi",
+    "m-cercospora",
+    "m-vaiolatura-fragola",
+    "m-mal-vinato",
+    "m-peronospora-bulbi",
+    "m-peronospora-piselli",
+    "m-cancro-gommoso"
+   ],
+   "finestra": {
+    "centro": [
+     21,
+     24
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-foglie-asciutte",
+   "categoria": "prevenzione",
+   "testo": "Innaffia al piede, al mattino, e distanzia le piante secondo la scheda: le foglie devono asciugarsi presto.",
+   "perche": "Le peronospore, la botrite e le macchie fogliari hanno bisogno di umidità sulle foglie.",
+   "previene": [
+    "m-peronospora-solanacee",
+    "m-alternariosi",
+    "m-peronospora-foglia",
+    "m-peronospora-bulbi",
+    "m-peronospora-cucurbiti",
+    "m-peronospora-basilico",
+    "m-peronospora-piselli",
+    "m-mal-bianco",
+    "m-botrite",
+    "m-ruggine",
+    "m-ruggine-menta",
+    "m-septoriosi",
+    "m-cercospora",
+    "m-macchia-bruna-topinambur",
+    "m-ramularia-carciofo"
+   ],
+   "finestra": {
+    "centro": [
+     9,
+     20
+    ]
+   },
+   "freq": "mese",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-semi-sani",
+   "categoria": "prevenzione",
+   "testo": "Usa semi, bulbilli e piantine sani e certificati; non conservare i semi di piante malate.",
+   "perche": "Parte delle malattie arriva dal seme (rucola, aglio, fagioli).",
+   "previene": [
+    "m-peronospora-foglia",
+    "m-peronospora-basilico",
+    "m-batteriosi",
+    "m-ditylenchus",
+    "m-virus",
+    "m-mosca-semi"
+   ],
+   "finestra": {
+    "centro": [
+     3,
+     10
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-pulizia-residui",
+   "categoria": "prevenzione",
+   "testo": "A fine ciclo asporta i residui malati e non metterli nel compost.",
+   "perche": "I residui conservano funghi e batteri fino alla stagione successiva.",
+   "previene": [
+    "m-botrite",
+    "m-alternariosi",
+    "m-sclerotinia",
+    "m-mal-vinato",
+    "m-ramularia-carciofo",
+    "m-vaiolatura-fragola",
+    "m-macchia-bruna-topinambur"
+   ],
+   "finestra": {
+    "centro": [
+     19,
+     24
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-drenaggio-legumi-radici",
+   "categoria": "prevenzione",
+   "testo": "Per lenticchie, arachidi e patate dolci non risulta nelle fonti una malattia specifica. Prevenzione generale: terreno drenato, rotazione e niente ristagni d'acqua.",
+   "perche": "I ristagni favoriscono i marciumi radicali di qualsiasi coltura.",
+   "colture": [
+    "lenticchie",
+    "arachidi",
+    "patate-dolci"
+   ],
+   "previene": [
+    "m-marciumi-colletto"
+   ],
+   "finestra": {
+    "centro": [
+     5,
+     12
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-reti-peperoni",
+   "categoria": "prevenzione",
+   "testo": "Metti la rete antinsetto sui peperoni subito dopo il trapianto e aggiungi le trappole poco dopo.",
+   "perche": "La piralide depone sui frutti in giugno e tra luglio e agosto.",
+   "colture": [
+    "peperoni",
+    "peperoncini"
+   ],
+   "previene": [
+    "m-piralide"
+   ],
+   "finestra": {
+    "centro": [
+     10,
+     12
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-rete-carote",
+   "categoria": "prevenzione",
+   "testo": "Copri carote e cipolle con rete antinsetto appena le piante sono spuntate.",
+   "perche": "Impedisce alla mosca di deporre.",
+   "colture": [
+    "carote",
+    "cipolle"
+   ],
+   "previene": [
+    "m-mosca-carota",
+    "m-mosca-cipolla"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     10
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-afidi",
+   "categoria": "controllo",
+   "testo": "Controlla ogni settimana i germogli: schiaccia le colonie o usa un getto d'acqua; proteggi i predatori naturali.",
+   "perche": "Gli afidi trasmettono i virus.",
+   "colture": [
+    "fave",
+    "piselli",
+    "lattuga",
+    "rucola",
+    "spinaci",
+    "zucche",
+    "carciofi"
+   ],
+   "previene": [
+    "m-afidi",
+    "m-virus",
+    "m-altiche"
+   ],
+   "finestra": {
+    "centro": [
+     6,
+     12
+    ]
+   },
+   "freq": "mese",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-solarizzazione",
+   "categoria": "prevenzione",
+   "testo": "Prima di rimettere peperoni nello stesso terreno, solarizza il letto con telo trasparente per almeno 50 giorni, da giugno ad agosto.",
+   "perche": "Il calore indebolisce i nematodi nel terreno.",
+   "colture": [
+    "peperoni",
+    "peperoncini"
+   ],
+   "previene": [
+    "m-nematodi"
+   ],
+   "finestra": {
+    "centro": [
+     11,
+     16
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-pomodori-peronospora",
+   "categoria": "prevenzione",
+   "testo": "Togli le foglie basse, tutora bene e controlla il fogliame dopo ogni pioggia. Se il rischio è alto valuta un trattamento preventivo con rame, solo come ultimo passo.",
+   "perche": "La peronospora si ferma meglio prima che compaia.",
+   "colture": [
+    "pomodori",
+    "patate",
+    "melanzane"
+   ],
+   "previene": [
+    "m-peronospora-solanacee",
+    "m-marciume-apicale"
+   ],
+   "finestra": {
+    "centro": [
+     11,
+     16
+    ]
+   },
+   "freq": "mese",
+   "priorita": 1,
+   "prodotto": {
+    "sostanza": "rame",
+    "ammesso": "verifica",
+    "nota": "Limite europeo per il rame: 28 kg/ha in 7 anni. Controlla l'etichetta e verifica che sia ammesso per uso non professionale prima dell'acquisto."
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-mal-bianco",
+   "categoria": "prevenzione",
+   "testo": "Valuta un trattamento preventivo a base di zolfo solo dopo aver curato aria e spazio, e fuori dalla fioritura.",
+   "perche": "Lo zolfo funziona se applicato presto.",
+   "colture": [
+    "meloni",
+    "zucche"
+   ],
+   "previene": [
+    "m-mal-bianco"
+   ],
+   "finestra": {
+    "centro": [
+     12,
+     16
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "prodotto": {
+    "sostanza": "zolfo",
+    "ammesso": "verifica",
+    "nota": "Controlla l'etichetta e verifica che sia ammesso per uso non professionale prima dell'acquisto."
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-api-fioritura",
+   "categoria": "prevenzione",
+   "testo": "Non trattare le colture in fiore: in Emilia-Romagna la legge regionale 35/1988 vieta gli insetticidi tossici per le api durante la fioritura (anche sulle erbe spontanee sotto la coltura). Altre regioni hanno regole proprie: verifica la tua.",
+   "perche": "Protegge api e impollinatori.",
+   "colture": [
+    "pomodori",
+    "zucche",
+    "meloni",
+    "fragole",
+    "fagioli"
+   ],
+   "finestra": {
+    "centro": [
+     8,
+     16
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-fragole-aprile",
+   "categoria": "prevenzione",
+   "testo": "Entro inizio aprile ripulisci le fragole dalle foglie secche e malate dell'inverno.",
+   "perche": "Riduce vaiolatura e muffa.",
+   "colture": [
+    "fragole"
+   ],
+   "previene": [
+    "m-vaiolatura-fragola"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     7
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-prev-ruggine-menta",
+   "categoria": "prevenzione",
+   "testo": "Taglia ed elimina le foglie di menta con pustole arancio; lascia ricacciare.",
+   "perche": "Limita la diffusione della ruggine.",
+   "colture": [
+    "menta"
+   ],
+   "previene": [
+    "m-ruggine-menta"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo",
+   "fonte": "https://www.rhs.org.uk/disease/mint-rust"
+  },
+  {
+   "id": "az-prev-botrite",
+   "categoria": "prevenzione",
+   "testo": "Togli i frutti marci, tieni pulita la pacciamatura e dirada per far circolare l'aria.",
+   "perche": "La botrite colonizza i residui.",
+   "colture": [
+    "fragole",
+    "peperoni",
+    "melanzane",
+    "fave",
+    "carciofi"
+   ],
+   "previene": [
+    "m-botrite"
+   ],
+   "finestra": {
+    "centro": [
+     9,
+     14
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-vite-potatura-inverno",
+   "categoria": "potatura",
+   "testo": "Pota la vite a riposo vegetativo: taglia a 45 gradi poco sopra una gemma, non togliere più di un terzo circa del legno, disinfetta le forbici e allontana i residui.",
+   "perche": "Pianta ordinata e meno ferite.",
+   "pianta": "vite",
+   "previene": [
+    "m-esca-vite"
+   ],
+   "finestra": {
+    "centro": [
+     23,
+     28
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "fonte",
+   "fonte": "https://www.ilmeteo.net/notizie/attualita/come-potare-una-vite-il-momento-ideale-e-i-segreti-per-farlo-bene.html"
+  },
+  {
+   "id": "az-vite-prev-peronospora",
+   "categoria": "prevenzione",
+   "testo": "In primavera, dal germogliamento, tieni arieggiata la chioma e controlla le foglie: prevenire adesso evita la peronospora estiva. Se serve valuta un trattamento con rame prima delle piogge infettanti, mai in piena fioritura.",
+   "perche": "Il rame agisce solo prima dell'infezione.",
+   "pianta": "vite",
+   "previene": [
+    "m-peronospora-vite"
+   ],
+   "finestra": {
+    "centro": [
+     7,
+     12
+    ]
+   },
+   "freq": "mese",
+   "priorita": 1,
+   "prodotto": {
+    "sostanza": "rame",
+    "ammesso": "verifica",
+    "nota": "Limite europeo per il rame: 28 kg/ha in 7 anni. Controlla l'etichetta e verifica che sia ammesso per uso non professionale prima dell'acquisto."
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-vite-prev-oidio",
+   "categoria": "prevenzione",
+   "testo": "Prima della fioritura difendi la vite con attenzione dall'inizio della primavera: chioma luminosa, niente eccessi di azoto. Se serve valuta un trattamento con zolfo.",
+   "perche": "Previene l'oidio estivo.",
+   "pianta": "vite",
+   "previene": [
+    "m-oidio-vite"
+   ],
+   "finestra": {
+    "centro": [
+     5,
+     10
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "prodotto": {
+    "sostanza": "zolfo",
+    "ammesso": "verifica",
+    "nota": "Controlla l'etichetta e verifica che sia ammesso per uso non professionale prima dell'acquisto."
+   },
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-vite-esca",
+   "categoria": "prevenzione",
+   "testo": "Pota per ultime le viti malate e disinfetta le forbici tra una pianta e l'altra.",
+   "perche": "Limita il passaggio del mal dell'esca.",
+   "pianta": "vite",
+   "previene": [
+    "m-esca-vite"
+   ],
+   "finestra": {
+    "centro": [
+     23,
+     28
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fico-potatura",
+   "categoria": "potatura",
+   "testo": "Pota il fico a fine inverno con attrezzi puliti e disinfettati, passato il rischio di forti gelate: elimina rami secchi o gelati e dirada. Non cimare i rami: accorciarli in inverno toglie i fioroni.",
+   "perche": "Pianta equilibrata e produzione migliore.",
+   "pianta": "fico",
+   "previene": [
+    "m-batteriosi-fico"
+   ],
+   "finestra": {
+    "centro": [
+     3,
+     6
+    ]
+   },
+   "freq": "una",
+   "priorita": 1,
+   "certezza": "fonte",
+   "fonte": "https://www.cosedicasa.com/casa-in-fiore/piante/fico-pianta-74750"
+  },
+  {
+   "id": "az-fico-polloni",
+   "categoria": "potatura",
+   "testo": "A giugno-luglio togli i polloni, i getti verticali e i rami che si incrociano.",
+   "perche": "Più luce e aria nella chioma.",
+   "pianta": "fico",
+   "finestra": {
+    "centro": [
+     11,
+     14
+    ]
+   },
+   "freq": "una",
+   "priorita": 2,
+   "certezza": "fonte",
+   "fonte": "https://www.cosedicasa.com/casa-in-fiore/piante/fico-pianta-74750"
+  },
+  {
+   "id": "az-fico-prev",
+   "categoria": "prevenzione",
+   "testo": "Togli i frutti caduti e marci, pacciama e concima con equilibrio.",
+   "perche": "Riduce botrite e ruggine.",
+   "pianta": "fico",
+   "previene": [
+    "m-ruggine-botrite-fico"
+   ],
+   "finestra": {
+    "centro": [
+     13,
+     18
+    ]
+   },
+   "freq": "mese",
+   "priorita": 2,
+   "certezza": "indicativo"
+  },
+  {
+   "id": "az-fico-cocciniglia",
+   "categoria": "controllo",
+   "testo": "Da maggio controlla i rami e togli a mano le cocciniglie.",
+   "perche": "Si interviene quando gli insetti sono pochi.",
+   "pianta": "fico",
+   "previene": [
+    "m-cocciniglia-fico"
+   ],
+   "finestra": {
+    "centro": [
+     9,
+     12
+    ]
+   },
+   "freq": "mese",
+   "priorita": 2,
+   "certezza": "indicativo"
+  }
+ ]
+}
