@@ -11,8 +11,8 @@ Pagina interattiva per gestire un orto di circa 50 m² con 30 colture. È un uni
 - **Difesa:** malattie e prevenzione, anche per vite e fico
 
 ## Su un PC Windows, sempre aggiornato
-1. Copia sul PC la cartella `windows` (servono entrambi i file).
-2. Doppio clic su `installa.cmd`. Se manca Git lo installa; se si apre il browser, accedi a GitHub con un account che vede questo repo.
+1. Scarica lo [ZIP del progetto](https://github.com/Lionjj/il-mio-orto/archive/refs/heads/main.zip) ed estrailo (tasto destro, "Estrai tutto").
+2. Apri la cartella `windows` e fai doppio clic su `installa.cmd`. Se manca Git lo installa. Non serve un account GitHub.
 3. Usa l'icona "Il mio orto" sul desktop.
 
 A ogni accesso a Windows scarica la versione più recente, se c'è. Senza internet resta quella già presente. Se hai modificato sul PC gli stessi file della nuova versione, si ferma e avvisa senza sovrascriverli.

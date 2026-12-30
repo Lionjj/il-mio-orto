@@ -102,7 +102,7 @@ if (Test-Path -LiteralPath (Join-Path $Copia '.git')) {
     $Riuscito = Aggiorna
 } else {
     $Riuscito = $true
-    Scrivi 'Scarico il progetto. Se si apre il browser, accedi a GitHub con un account che vede il repo.'
+    Scrivi 'Scarico il progetto...'
     if (-not (Git-Ok clone --quiet --branch main $Repo $Copia)) { Scrivi 'Download non riuscito: vedi il messaggio qui sopra.'; exit 1 }
 }
 
