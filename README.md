@@ -10,6 +10,17 @@ Pagina interattiva per gestire un orto di circa 50 m² con 30 colture. È un uni
 - **Colture:** varietà, giorni di maturazione, consigli per raccogliere più volte l'anno
 - **Difesa:** malattie e prevenzione, anche per vite e fico
 
+## Su un PC Windows, sempre aggiornato
+1. Copia sul PC la cartella `windows` (servono entrambi i file).
+2. Doppio clic su `installa.cmd`. Se manca Git lo installa; se si apre il browser, accedi a GitHub con un account che vede questo repo.
+3. Usa l'icona "Il mio orto" sul desktop.
+
+A ogni accesso a Windows scarica la versione più recente, se c'è. Senza internet resta quella già presente. Se hai modificato sul PC gli stessi file della nuova versione, si ferma e avvisa senza sovrascriverli.
+
+- Il progetto sta in `%USERPROFILE%\il-mio-orto`: non spostarlo, o le spunte potrebbero non comparire più.
+- Il registro è `%LOCALAPPDATA%\IlMioOrto\registro.txt`.
+- Per togliere l'automazione: `Win+R`, `shell:startup`, elimina "Il mio orto - aggiorna".
+
 ## Limiti
 - Le date segnate "indicativo" sono stime senza una fonte precisa: adattale alla tua zona.
 - La pagina non riporta dosi. Per ogni trattamento segui l'etichetta del prodotto.
