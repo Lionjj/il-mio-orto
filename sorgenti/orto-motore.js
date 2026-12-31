@@ -10,26 +10,51 @@
   var NOTA_ANTICIPO = 'per il piano dell\'anno prossimo';
   var CHIAVE = 'orto50.v2', CHIAVE_V1 = 'orto50:v1';
   var REGIONI = ['nord', 'centro', 'sud'];
+  var REGIONE_NUOVO = 'sud'; // solo per chi non ha nulla di salvato: una regione salvata vince sempre
   var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   var ANNO_INIZIO_DEFAULT = 2027;
   var REIMPIANTO_ANNUALE = { topinambur: true }; // si riscavano e si rimettono 2 tuberi ogni inverno
-  var GRUPPI_ORDINE = ['ritardo', 'semina', 'raccolta', 'cure', 'prevenzione', 'alberi', 'fatte'];
-  var GRUPPI_NOMI = { ritardo: 'In ritardo', semina: 'Semina e trapianto', raccolta: 'Raccolta', cure: 'Cure', prevenzione: 'Prevenzione', alberi: 'Alberi e vite', fatte: 'Fatte' };
+  var GRUPPI_ORDINE = ['ritardo', 'terreno', 'semina', 'raccolta', 'cure', 'prevenzione', 'alberi', 'fatte'];
+  var GRUPPI_NOMI = { ritardo: 'In ritardo', terreno: 'Terreno', semina: 'Semina e trapianto', raccolta: 'Raccolta', cure: 'Cure', prevenzione: 'Prevenzione', alberi: 'Alberi e vite', fatte: 'Fatte' };
   var KIND_TIPO = { semProt: 'semina-riparo', semCampo: 'semina', trapianto: 'trapianto' };
   var KIND_TESTO = { 'semina-riparo': 'Semina al riparo', semina: 'Semina in campo', trapianto: 'Trapianto', raccolta: 'Raccolta', sfalcio: 'Sfalcio' };
   var MAX_FATTI = 5000, MAX_RAW = 1000000;
 
-  // Geometria in metri (origine NW, x a est, y a sud). Vedi piano-orto.md sez. 1 e 3.
-  var SETTORI = { A: 0, B: 3.5, C: 7 }, RIGHE_Y = { 1: 1.5, 2: 2.8, 3: 4.1 };
-  var ROTAZIONE = { A: ['L', 'S', 'R'], B: ['S', 'R', 'L'], C: ['R', 'L', 'S'] };
-  var STRISCIA = [
-    { id: 'P1', x: 0, y: 0, w: 1, h: 1 }, { id: 'P2', x: 1, y: 0, w: 2, h: 1 }, { id: 'P3', x: 3, y: 0, w: 3.5, h: 1 },
-    { id: 'P4', x: 6.5, y: 0, w: 0.5, h: 1 }, { id: 'P5', x: 7, y: 0, w: 3, h: 1 }
-  ];
-  function lettiGeometria() {
-    var out = STRISCIA.map(function (p) { return { id: p.id, zona: 'P', x: p.x, y: p.y, w: p.w, h: p.h }; });
-    Object.keys(SETTORI).forEach(function (z) {
-      [1, 2, 3].forEach(function (r) { out.push({ id: z + r, zona: z, riga: r, x: SETTORI[z], y: RIGHE_Y[r], w: 3, h: 0.9 }); });
+  // Geometria e rotazione stanno nei dati (dati.blocchi: uno o più blocchi), in metri (origine NW, x a est, y a sud). Vedi piano-orto.md sez. 1 e 3.
+  // Una striscia può essere vuota. Settori, strisce e letti hanno id unici fra tutti i blocchi; il ciclo è lungo uguale ovunque
+  // e ogni gruppo sta in un solo settore all'anno, contando tutti i blocchi insieme.
+  function bloccoValido(b) {
+    if (!b || typeof b !== 'object' || typeof b.dx !== 'number' || typeof b.dy !== 'number' || !isFinite(b.dx) || !isFinite(b.dy) || !b.settori || !b.righe || !b.letto || !b.rotazione || !Array.isArray(b.striscia)) throw new Error('ORTO: ogni blocco ha dx, dy, settori, righe, letto, rotazione, striscia');
+    var ids = Object.keys(b.rotazione), n = ids.length ? b.rotazione[ids[0]].length : 0;
+    if (n < 1 || ids.some(function (z) { return !Array.isArray(b.rotazione[z]) || b.rotazione[z].length !== n || !(z in b.settori); })) throw new Error('ORTO: rotazione incoerente con i settori');
+    return b;
+  }
+  function bloccoDi(dati) {
+    var bl = Array.isArray(dati.blocchi) ? dati.blocchi : [];
+    if (!bl.length) throw new Error('ORTO: serve almeno un blocco in dati.blocchi');
+    bl.forEach(bloccoValido);
+    var n = null, sett = {}, strisce = {}, righe = Object.keys(bl[0].righe).sort().join(), anno = [];
+    bl.forEach(function (b) {
+      Object.keys(b.rotazione).forEach(function (z) {
+        var len = b.rotazione[z].length;
+        if (n === null) n = len;
+        if (len !== n) throw new Error('ORTO: ciclo di lunghezza diversa fra i settori');
+        if (sett[z]) throw new Error('ORTO: settore ' + z + ' in due blocchi');
+        sett[z] = 1;
+        b.rotazione[z].forEach(function (g, y) { anno[y] = anno[y] || {}; if (anno[y][g]) throw new Error('ORTO: gruppo ' + g + ' in due settori nello stesso anno'); anno[y][g] = 1; });
+      });
+      b.striscia.forEach(function (p) { if (strisce[p.id]) throw new Error('ORTO: striscia ' + p.id + ' doppia'); strisce[p.id] = 1; });
+      if (Object.keys(b.righe).sort().join() !== righe) throw new Error('ORTO: i blocchi hanno righe diverse');
+    });
+    return bl;
+  }
+  function lettiGeometria(bl) {
+    var out = [];
+    bl.forEach(function (b) {
+      b.striscia.forEach(function (p) { out.push({ id: p.id, zona: 'P', x: b.dx + p.x, y: b.dy + p.y, w: p.w, h: p.h }); });
+      Object.keys(b.rotazione).forEach(function (z) {
+        Object.keys(b.righe).forEach(function (r) { out.push({ id: z + r, zona: z, riga: +r, x: b.dx + b.settori[z], y: b.dy + b.righe[r], w: b.letto.w, h: b.letto.h }); });
+      });
     });
     return out;
   }
@@ -62,19 +87,51 @@
   /* ---------- fabbrica ---------- */
   function crea(dati) {
     if (!dati || !Array.isArray(dati.tiles) || !dati.crops) throw new Error('ORTO: dati mancanti');
-    var imp = { annoInizio: ANNO_INIZIO_DEFAULT, piante: { vite: true, fico: true } };
+    var imp = { annoInizio: ANNO_INIZIO_DEFAULT, piante: {}, piantate: {} };
     var cache = {};
-    var letti = lettiGeometria(), lettoPer = {};
+    var blocchi = bloccoDi(dati), ROTAZIONE = {};
+    blocchi.forEach(function (b) { Object.keys(b.rotazione).forEach(function (z) { ROTAZIONE[z] = b.rotazione[z]; }); });
+    var SETTORI = Object.keys(ROTAZIONE), CICLO = ROTAZIONE[SETTORI[0]].length;
+    var letti = lettiGeometria(blocchi), lettoPer = {};
     letti.forEach(function (l) { lettoPer[l.id] = l; });
     var tileDi = {};
     dati.tiles.forEach(function (t) { tileDi[t.id] = t; });
     var perDi = {};
     (dati.perennials || []).forEach(function (p) { perDi[p.id] = p; });
+    // Piante gestite: alberi, aromatiche, fiori e le due vecchie voci dati.piante. Una pianta "nuova" resta spenta finché lo stato non dice piante[id] = true;
+    // una "esistente" (o una voce vecchia) è accesa salvo piante[id] = false.
+    var PIANTE_DATI = [], IMPIANTO = {};
+    ['alberi', 'aromatiche', 'fiori'].forEach(function (l) {
+      (dati[l] || []).forEach(function (x) { if (!x || typeof x.id !== 'string' || Object.prototype.hasOwnProperty.call(IMPIANTO, x.id)) return; IMPIANTO[x.id] = x.impianto === 'nuovo' ? 'nuovo' : 'esistente'; PIANTE_DATI.push(x); });
+    });
+    (dati.piante || []).forEach(function (x) { if (x && typeof x.id === 'string' && !Object.prototype.hasOwnProperty.call(IMPIANTO, x.id)) IMPIANTO[x.id] = 'esistente'; });
+    function pulisciPiante(p) {
+      var out = {};
+      if (!p || typeof p !== 'object' || Array.isArray(p)) return out;
+      Object.keys(IMPIANTO).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(p, k) && typeof p[k] === 'boolean') out[k] = p[k]; });
+      return out;
+    }
+    // Piantate: solo questo attiva una pianta nuova ({anno, q}: anno e mezzo mese 1-24 della messa a dimora). piante[id] === false spegne soltanto una pianta esistente;
+    // ogni altro valore di piante per una pianta nuova resta nello stato salvato ma non conta.
+    function pulisciPiantate(p) {
+      var out = {};
+      if (!p || typeof p !== 'object' || Array.isArray(p)) return out;
+      Object.keys(IMPIANTO).forEach(function (k) {
+        var v = Object.prototype.hasOwnProperty.call(p, k) ? p[k] : null;
+        if (IMPIANTO[k] !== 'nuovo' || !v || typeof v !== 'object' || Array.isArray(v)) return;
+        if (Number.isInteger(v.anno) && v.anno >= 2000 && v.anno <= 2100 && Number.isInteger(v.q) && v.q >= 1 && v.q <= 24) out[k] = { anno: v.anno, q: v.q };
+      });
+      return out;
+    }
+    function attiva(id, o) {
+      if (IMPIANTO[id] === 'nuovo') return Object.prototype.hasOwnProperty.call(o.piantate, id);
+      return o.piante[id] !== false;
+    }
+    function dataImpianto(id, o) { var v = o.piantate[id]; return v ? abs(v.anno, v.q) : null; }
 
     function opzioni(o) {
       var ai = o && o.annoInizio !== undefined ? o.annoInizio : imp.annoInizio;
-      var p = (o && o.piante) || imp.piante;
-      return { annoInizio: ai, piante: { vite: p.vite !== false, fico: p.fico !== false } };
+      return { annoInizio: ai, piante: pulisciPiante((o && o.piante) || imp.piante), piantate: pulisciPiantate((o && o.piantate) || imp.piantate) };
     }
     function reg(r) { return REGIONI.indexOf(r) >= 0 ? r : 'centro'; }
     function imposta(p) {
@@ -82,15 +139,20 @@
         if (!(Number.isInteger(p.annoInizio) && p.annoInizio >= 2000 && p.annoInizio <= 2100)) throw new Error('annoInizio non valido');
         imp.annoInizio = p.annoInizio;
       }
-      if (p && p.piante) { ['vite', 'fico'].forEach(function (k) { if (typeof p.piante[k] === 'boolean') imp.piante[k] = p.piante[k]; }); }
+      if (p && p.piante) { var np = pulisciPiante(p.piante); Object.keys(np).forEach(function (k) { imp.piante[k] = np[k]; }); }
+      if (p && p.piantate && typeof p.piantate === 'object' && !Array.isArray(p.piantate)) {
+        var pp = pulisciPiantate(p.piantate);
+        Object.keys(pp).forEach(function (k) { imp.piantate[k] = pp[k]; });
+        Object.keys(IMPIANTO).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(p.piantate, k) && p.piantate[k] === null) delete imp.piantate[k]; }); // null toglie la messa a dimora
+      }
       cache = {};
       return clona(imp);
     }
 
     /* ---- rotazione ---- */
-    function annoPiano(stagione, o) { return mod(stagione - opzioni(o).annoInizio, 3) + 1; }
+    function annoPiano(stagione, o) { return mod(stagione - opzioni(o).annoInizio, CICLO) + 1; }
     function gruppoDi(settore, stagione, o) { return ROTAZIONE[settore][annoPiano(stagione, o) - 1]; }
-    function settoreDi(gruppo, stagione, o) { return ['A', 'B', 'C'].filter(function (z) { return gruppoDi(z, stagione, o) === gruppo; })[0]; }
+    function settoreDi(gruppo, stagione, o) { return SETTORI.filter(function (z) { return gruppoDi(z, stagione, o) === gruppo; })[0]; }
 
     /* ---- finestre regionali: esplicito, poi spostamento, poi Centro ---- */
     function finRegione(f, r) {
@@ -230,15 +292,24 @@
       });
     }
 
+    // età della pianta nella stagione s (1 = anno di messa a dimora), 0 se non c'è ancora.
+    // annoImpianto: anno solare di messa a dimora (default: annoInizio). impianto 'esistente': c'è già, fruttifica dal primo anno e non ha messa a dimora.
+    function etaPerenne(p, s, o) {
+      if (s < o.annoInizio) return 0;
+      if (p.impianto === 'esistente') return Math.max(s - o.annoInizio + 1, p.primoRaccolto || 1);
+      var da = Number.isInteger(p.annoImpianto) ? p.annoImpianto : o.annoInizio;
+      return Math.max(s - da + 1, 0);
+    }
     function stagionePerenni(s, r, o) {
-      var out = [], n = s - o.annoInizio + 1;
+      var out = [];
       (dati.perennials || []).forEach(function (p) {
+        var n = etaPerenne(p, s, o), esiste = p.impianto === 'esistente';
         if (n < 1) return;
         var c = colturaDi(p.crop, false), letto = p.id.split('-')[0], dove = 'striscia nord, ' + letto;
         var usa = {}; Object.keys(p.usa || {}).forEach(function (k) { usa[k] = p.usa[k]; });
-        if (n === 1 && p.usaAnno1) Object.keys(p.usaAnno1).forEach(function (k) { usa[k] = p.usaAnno1[k]; });
+        if (s === o.annoInizio && p.usaAnno1) Object.keys(p.usaAnno1).forEach(function (k) { usa[k] = p.usaAnno1[k]; });
         var fineMessa = null;
-        if (n === 1 || REIMPIANTO_ANNUALE[p.crop]) {
+        if (!esiste && (n === 1 || REIMPIANTO_ANNUALE[p.crop])) {
           ['semProt', 'semCampo', 'trapianto'].forEach(function (kind) {
             if (usa[kind] === undefined) return;
             var w = calCol(c, r, kind)[usa[kind]];
@@ -269,10 +340,15 @@
       if (a.categoria === 'prevenzione' || (a.categoria === 'controllo' && a.previene && a.previene.length)) return 'prevenzione';
       return 'cure';
     }
+    function senzaPosti(id) {
+      return ['alberi', 'aromatiche', 'fiori'].some(function (l) {
+        return (dati[l] || []).some(function (x) { return x.id === id && !(x.posti || []).length; });
+      });
+    }
     function stagioneAzioni(s, r, o) {
       var out = [], n = s - o.annoInizio + 1;
       (dati.azioni || []).forEach(function (a) {
-        if (a.pianta && !o.piante[a.pianta]) return;
+        if (a.pianta && (!attiva(a.pianta, o) || senzaPosti(a.pianta))) return; // una pianta nuova dà compiti solo da piantata; senza posti nel lotto (lavanda) mai
         if (a.anni && !(n >= a.anni.da && (n - a.anni.da) % a.anni.ogni === 0)) return;
         if (a.anni && n < 1) return;
         var w = finRegione(a.finestra, r);
@@ -280,6 +356,7 @@
         var b = { id: s + ':' + a.id, tipo: 'azione', origine: 'azione', azione: a.id, categoria: a.categoria, gruppoUI: gruppoAzione(a), finestra: [abs(s, w[0]), abs(s, w[1])],
           testo: a.testo, perche: a.perche || '', colture: a.colture || [], priorita: a.priorita === 1 ? 1 : 2, certezza: a.certezza === 'fonte' ? 'fonte' : 'indicativo' };
         if (a.pianta) b.pianta = a.pianta;
+        if (a.pianta && IMPIANTO[a.pianta] === 'nuovo' && b.finestra[1] < dataImpianto(a.pianta, o)) return; // niente che sia già finito prima della messa a dimora
         if (a.previene) b.previene = a.previene.slice();
         if (a.fonte) b.fonte = a.fonte;
         if (a.prodotto) {
@@ -294,13 +371,75 @@
       return out;
     }
 
+    // Compito "Pianta ...": finché una pianta nuova non è segnata come piantata, è il solo compito che ha (nella sua prima finestra di impianto).
+    function stagionePianta(s, r, o) {
+      var out = [];
+      PIANTE_DATI.forEach(function (x) {
+        if (IMPIANTO[x.id] !== 'nuovo' || attiva(x.id, o) || !(x.posti || []).length) return;
+        var sc = x.scheda || {}, cal = (sc.cal && (sc.cal[r] || sc.cal.centro)) || {}, w = (cal.impianto || [])[0];
+        if (!okFin(w)) return;
+        var cc = sc.calCert && (sc.calCert[r] || sc.calCert.centro), A = x.arricchimento || {};
+        var b = { id: s + ':pianta-' + x.id, tipo: 'impianto', origine: 'impianto', pianta: x.id, nome: x.nome || x.id, gruppoUI: 'alberi', finestra: [abs(s, w[0]), abs(s, w[1])],
+          testo: 'Pianta: ' + (x.nome || x.id).toLowerCase(), perche: 'Finché non tocchi «L\'ho piantato», non compaiono potatura, prevenzione e terreno.', priorita: 2,
+          certezza: cc && cc.impianto && cc.impianto[0] === 'f' ? 'fonte' : 'indicativo' };
+        if (typeof A.kgImpianto === 'number') { b.kgImpianto = A.kgImpianto; b.materiali = ['compost']; }
+        out.push(task(b, s, r));
+      });
+      return out;
+    }
+    function arrotonda(kg) { return Math.round(kg * 2) / 2; }
+    // Lavori del terreno: compost sul letto del gruppo (ogni anno, nel suo settore), sulla striscia, o sotto gli alberi attivi.
+    function stagioneTerreno(s, r, o) {
+      var out = [], T = dati.terreno, n = s - o.annoInizio + 1;
+      if (!T || !Array.isArray(T.lavori) || n < 1) return out;
+      T.lavori.forEach(function (j) {
+        var w = finRegione(j.finestra, r);
+        if (!w || (j.soloAnno1 && n !== 1)) return;
+        var b = { id: s + ':' + j.id, tipo: 'terreno', origine: 'terreno', lavoro: j.id, gruppoUI: 'terreno', finestra: [abs(s, w[0]), abs(s, w[1])], modo: j.modo,
+          materiali: (j.materiali || []).slice(), perche: j.perche || '', priorita: 1, certezza: j.certezza === 'fonte' ? 'fonte' : 'indicativo' };
+        if (j.alberi) {
+          var kg = 0, ids = [];
+          j.alberi.forEach(function (id) {
+            var x = PIANTE_DATI.filter(function (q) { return q.id === id; })[0], A = x && x.arricchimento;
+            if (!x || !A || A.tipo !== 'nuovo' || !A.anni || !attiva(id, o)) return;
+            // pianta nuova: dal secondo anno dopo la messa a dimora; pianta esistente: dal piano
+            if (IMPIANTO[id] === 'nuovo' ? (s - o.piantate[id].anno < 2 || (s - o.piantate[id].anno - 2) % A.anni.ogni !== 0) : (n < A.anni.da || (n - A.anni.da) % A.anni.ogni !== 0)) return;
+            var posti = x.posti || [];
+            kg += A.kgPianta !== undefined ? A.kgPianta * posti.length : A.kgm2 * posti.reduce(function (a, p) { return a + p.w * p.h; }, 0);
+            ids.push(id);
+          });
+          if (!ids.length) return;
+          b.piante = ids; b.kg = arrotonda(kg);
+          b.dove = ids.map(function (id) { return PIANTE_DATI.filter(function (q) { return q.id === id; })[0].nome.toLowerCase(); }).join(', ');
+          b.testo = 'Arricchisci il terreno sotto la chioma: ' + b.dove;
+          // un solo segno per un gruppo non deve nascondere una pianta aggiunta dopo: l'id nomina le piante
+          if (ids.some(function (id) { return IMPIANTO[id] === 'nuovo'; })) b.id += ':' + ids.slice().sort().join('+');
+        } else if (j.letti) {
+          var ar = 0, ok = j.letti.filter(function (l) { return lettoPer[l]; });
+          if (!ok.length) return;
+          ok.forEach(function (l) { ar += lettoPer[l].w * lettoPer[l].h; });
+          b.letti = ok.slice(); b.kg = arrotonda(j.kgm2 * ar); b.dove = 'striscia nord, ' + ok.join(', ');
+          b.testo = 'Arricchisci il terreno: ' + b.dove;
+        } else {
+          var settore = settoreDi(j.gruppo, s, o), lt = settore && lettoPer[settore + j.riga];
+          if (!lt) return;
+          b.gruppo = j.gruppo; b.settore = settore; b.letto = lt.id; b.kg = arrotonda(j.kgm2 * lt.w * lt.h); b.dove = 'aiuola ' + lt.id;
+          if (j.colture) b.colture = j.colture.slice();
+          b.testo = 'Arricchisci il terreno: ' + b.dove + (j.modo === 'buche' ? ', nelle buche' : '');
+        }
+        out.push(task(b, s, r));
+      });
+      return out;
+    }
+
     function stagione(s, r, opz) {
-      var o = opzioni(opz), k = [s, r, o.annoInizio, o.piante.vite, o.piante.fico].join('|');
+      var o = opzioni(opz), k = [s, r, o.annoInizio, Object.keys(o.piante).sort().map(function (q) { return q + (o.piante[q] ? '+' : '-'); }).join(','),
+        Object.keys(o.piantate).sort().map(function (q) { return q + o.piantate[q].anno + '/' + o.piantate[q].q; }).join(',')].join('|');
       if (cache[k]) return cache[k];
       var inizio = abs(o.annoInizio, 1), out = [];
-      if (s >= o.annoInizio) out = out.concat(stagioneTile(s, r, o), stagionePerenni(s, r, o), stagioneAzioni(s, r, o));
+      if (s >= o.annoInizio) out = out.concat(stagioneTile(s, r, o), stagionePerenni(s, r, o), stagioneAzioni(s, r, o), stagioneTerreno(s, r, o), stagionePianta(s, r, o));
       // vite e fico esistono già: la loro cura invernale (stagione prima) arriva a gennaio-febbraio dell'anno d'inizio
-      else if (s === o.annoInizio - 1) out = stagioneAzioni(s, r, o).filter(function (t) { return t.pianta; });
+      else if (s === o.annoInizio - 1) out = stagioneAzioni(s, r, o).concat(stagionePianta(s, r, o)).filter(function (t) { return t.pianta; });
       out = out.filter(function (t) {
         if (t.finestra[1] < inizio) return false;
         if (t.finestra[0] < inizio) t.finestra[0] = inizio;
@@ -355,10 +494,9 @@
       return out;
     }
     function perenni(annoSolare, regione, opz) {
-      var o = opzioni(opz), n = annoSolare - o.annoInizio + 1;
-      if (n < 1) return [];
-      return (dati.perennials || []).map(function (p) {
-        var lt = lettoPer[p.id.split('-')[0]];
+      var o = opzioni(opz);
+      return (dati.perennials || []).filter(function (p) { return etaPerenne(p, annoSolare, o) >= 1; }).map(function (p) {
+        var n = etaPerenne(p, annoSolare, o), lt = lettoPer[p.id.split('-')[0]];
         return { id: p.id, coltura: p.crop, nome: (colturaDi(p.crop, false).nome) || p.crop, letto: lt.id, rect: { x: lt.x, y: lt.y, w: lt.w, h: lt.h },
           eta: n, primoRaccolto: p.primoRaccolto, inProduzione: n >= (p.primoRaccolto || 1) };
       });
@@ -377,13 +515,13 @@
     }
     // coltura -> attività con finestre che toccano (anno, mese[, mezzo])
     function calendario(annoSolare, mese, regione, mezzo, opz) {
-      var r = reg(regione), o = opzioni(opz), n = annoSolare - o.annoInizio + 1;
+      var r = reg(regione), o = opzioni(opz);
       var ts = mezzo ? [abs(annoSolare, mese * 2 - (mezzo === 1 ? 1 : 0))] : mezziDelMese(annoSolare, mese);
       var ids = Object.keys(dati.crops).concat(Object.keys(dati.extras || {})), out = [];
       ids.forEach(function (id) {
         var c = colturaDi(id, false), pr = perDi[Object.keys(perDi).filter(function (k) { return perDi[k].crop === id; })[0]], att = [];
         ['semProt', 'semCampo', 'trapianto', 'raccolta'].forEach(function (kind) {
-          if (kind === 'raccolta' && pr && n < (pr.primoRaccolto || 1)) return;
+          if (kind === 'raccolta' && pr && etaPerenne(pr, annoSolare, o) < (pr.primoRaccolto || 1)) return;
           calCol(c, r, kind).forEach(function (w, i) {
             if (!okFin(w)) return;
             var hit = [0, -24, 24].some(function (sh) { return ts.some(function (h) { var x = mod(h, 24) + 1 + sh; return x >= w[0] && x <= w[1]; }); });
@@ -470,12 +608,12 @@
     }
 
     /* ---- salvataggio ---- */
-    function statoVuoto() { return { annoInizio: imp.annoInizio, regione: 'centro', vista: '', piante: { vite: true, fico: true }, fatti: {}, ui: {} }; }
+    function statoVuoto() { return { annoInizio: imp.annoInizio, regione: REGIONE_NUOVO, vista: '', piante: {}, piantate: {}, fatti: {}, ui: {} }; }
     // preferenze di vista della pagina (anno del piano, mese, tema...): solo valori ammessi, il resto si scarta
     function pulisciUi(u) {
       var o = {};
       if (!u || typeof u !== 'object' || Array.isArray(u)) return o;
-      if (u.anno === 1 || u.anno === 2 || u.anno === 3) o.anno = u.anno;
+      if (Number.isInteger(u.anno) && u.anno >= 1 && u.anno <= CICLO) o.anno = u.anno;
       if (Number.isInteger(u.mese) && u.mese >= 1 && u.mese <= 12) o.mese = u.mese;
       if (typeof u.tutto === 'boolean') o.tutto = u.tutto;
       if (u.cal === 'mese' || u.cal === 'anno') o.cal = u.cal;
@@ -489,10 +627,12 @@
       if (REGIONI.indexOf(x.regione) >= 0) s.regione = x.regione;
       if (typeof x.vista === 'string' && x.vista.length <= 40) s.vista = x.vista;
       s.ui = pulisciUi(x.ui);
-      if (x.piante && typeof x.piante === 'object') ['vite', 'fico'].forEach(function (k) { if (typeof x.piante[k] === 'boolean') s.piante[k] = x.piante[k]; });
+      s.piante = pulisciPiante(x.piante);
+      s.piantate = pulisciPiantate(x.piantate);
       if (x.fatti && typeof x.fatti === 'object' && !Array.isArray(x.fatti)) {
-        var n = 0;
-        Object.keys(x.fatti).forEach(function (k) { if (n < MAX_FATTI && k.length <= 200 && typeof x.fatti[k] === 'string' && isoValido(x.fatti[k])) { s.fatti[k] = x.fatti[k]; n++; } });
+        // oltre il limite restano i segni più recenti (gli ultimi inseriti)
+        Object.keys(x.fatti).filter(function (k) { return k.length <= 200 && typeof x.fatti[k] === 'string' && isoValido(x.fatti[k]); })
+          .slice(-MAX_FATTI).forEach(function (k) { s.fatti[k] = x.fatti[k]; });
       }
       return s;
     }
@@ -536,6 +676,8 @@
       function carica() {
         if (!storage) { ok = false; return statoVuoto(); }
         var raw = leggi(CHIAVE), s;
+        // un valore che non è un oggetto (numero, testo, lista) non è uno stato: lo si tratta come corrotto, con copia
+        if (raw !== null && (typeof raw !== 'object' || Array.isArray(raw))) { corrotto = true; raw = 0; }
         if (raw) s = pulisci(raw);
         else {
           s = statoVuoto();
@@ -544,14 +686,15 @@
             var v1 = leggi(CHIAVE_V1);
             if (v1 && typeof v1 === 'object') {
               var m = migraV1(v1.fatto); if (Object.keys(m).length) { s.fatti = m; migrato = true; }
-              if (REGIONI.indexOf(v1.regione) >= 0) s.regione = v1.regione;
+              s.regione = REGIONI.indexOf(v1.regione) >= 0 ? v1.regione : 'centro'; // v1 senza regione mostrava il Centro
               if (typeof v1.vista === 'string' && v1.vista.length <= 40) s.vista = v1.vista;
               s.ui = pulisciUi(v1);
             }
           }
         }
         if (s.annoInizio !== imp.annoInizio) imposta({ annoInizio: s.annoInizio });
-        imposta({ piante: s.piante });
+        imp.piante = {}; imp.piantate = {}; // lo stato salvato decide da solo, senza residui di uno stato precedente
+        imposta({ piante: s.piante, piantate: s.piantate });
         return s;
       }
       return {
@@ -564,12 +707,18 @@
       };
     }
 
+    // piante da mostrare nelle impostazioni: quelle che hanno posti nel lotto
+    function piante(opz) {
+      var o = opzioni(opz);
+      return PIANTE_DATI.filter(function (x) { return (x.posti || []).length; }).map(function (x) { return { id: x.id, nome: x.nome || x.id, impianto: IMPIANTO[x.id], attiva: attiva(x.id, o), piantata: o.piantate[x.id] ? clona(o.piantate[x.id]) : null }; });
+    }
+
     var ORTO = {
       versione: 2, chiave: CHIAVE, dati: dati, avviso: AVVISO, avvisoDeriva: AVVISO_DERIVA, mesi: MESI, regioni: REGIONI.slice(),
-      rotazione: ROTAZIONE, letti: letti, gruppiNomi: GRUPPI_NOMI,
+      rotazione: ROTAZIONE, ciclo: CICLO, letti: letti, gruppiNomi: GRUPPI_NOMI,
       imposta: imposta, impostazioni: function () { return clona(imp); },
       annoPiano: annoPiano, gruppoDi: gruppoDi, settoreDi: settoreDi,
-      compiti: compiti, daFare: daFare, stagione: stagione,
+      compiti: compiti, daFare: daFare, stagione: stagione, piante: piante, attiva: function (id, opz) { return attiva(id, opzioni(opz)); },
       nelTerreno: nelTerreno, perenni: perenni, finestreColtura: finestreColtura, calendario: calendario,
       dataRaccolto: dataRaccolto, avvio: avvio, deposito: deposito, hm: hm, abs: abs
     };

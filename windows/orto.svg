@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Il mio orto: germoglio in un'aiuola. Colori dai token di index.html (accent, soil, paper).
+       Due disegni: "grande" (32 px e oltre) e "piccola" (16-24 px: tratti piu' spessi, un solo colore per le foglie).
+       Per l'.ico: mostrare un solo gruppo (display:none sull'altro) e rasterizzare a ogni misura. -->
+  <defs><clipPath id="t"><rect x="8" y="8" width="240" height="240" rx="58"/></clipPath>
+        <clipPath id="tp"><rect x="2" y="2" width="252" height="252" rx="64"/></clipPath></defs>
+  <g id="grande">
+    <rect x="8" y="8" width="240" height="240" rx="58" fill="#135c30"/>
+    <g clip-path="url(#t)">
+      <path d="M0 196 Q128 150 256 196 V256 H0 Z" fill="#a67a54"/>
+      <path d="M0 226 Q128 190 256 226 V256 H0 Z" fill="#80593f"/>
+    </g>
+    <path d="M128 182 V124" stroke="#f2f8f0" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M128 132 C92 138 56 116 46 70 C92 64 126 90 128 132 Z" fill="#cddfbc"/>
+    <path d="M128 120 C132 70 164 38 212 34 C220 84 184 124 128 120 Z" fill="#f2f8f0"/>
+  </g>
+  <g id="piccola" style="display:none">
+    <rect x="2" y="2" width="252" height="252" rx="64" fill="#135c30"/>
+    <g clip-path="url(#tp)"><path d="M0 188 Q128 150 256 188 V256 H0 Z" fill="#a67a54"/></g>
+    <path d="M128 190 V120" stroke="#f2f8f0" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <path d="M128 140 C88 150 44 124 34 64 C88 58 126 90 128 140 Z" fill="#f2f8f0"/>
+    <path d="M128 124 C132 66 168 28 222 24 C230 84 190 130 128 124 Z" fill="#f2f8f0"/>
+  </g>
+</svg>

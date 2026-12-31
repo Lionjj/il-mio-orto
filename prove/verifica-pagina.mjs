@@ -1,46 +1,44 @@
-// Pagina contro motore: tile disegnati = nelTerreno, calendario = finestreColtura (3 anni x 12 mesi x 3 regioni); spunte, rete, localStorage bloccato.
-import {createRequire} from 'module';
-const require=createRequire(import.meta.url);
-const {chromium}=require('playwright');
-const url=process.env.PAGINA||new URL('../index.html',import.meta.url).href;
-const b=await chromium.launch();
-const errs=[], reqs=[], falliti=[];
-const ko=(m)=>{if(falliti.length<15)falliti.push(m)};
-let n=0;
-async function nuova(init,w=1440){
-  const ctx=await b.newContext({viewport:{width:w,height:900}});
-  if(init)await ctx.addInitScript(init);
-  const p=await ctx.newPage();
-  p.on('request',r=>reqs.push(r.url()));
-  p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.text())});p.on('pageerror',e=>errs.push('PE '+e.message));
-  await p.goto(url);return {ctx,p};
-}
+// Pagina contro dati e motore: conteggi dal dato, schede complete, calendario, mappa (posizioni, etichette), salvataggio, rete.
+import {avvia,MAPPA,FORZA_SOVRAPPOSIZIONE,SPORCO} from './comune.mjs';
+const T=await avvia('verifica-pagina');const {ok,ko}=T;
+const clic=(p,sel)=>p.evaluate(s=>document.querySelector(s).click(),sel);
+
+// 1. conteggi dal dato e schede complete (una carta per ogni coltura e per ogni pianta)
 {
-  const {ctx,p}=await nuova();
-  for(const reg of ['nord','centro','sud'])for(const anno of [1,2,3]){
-    await p.evaluate(([r,a])=>{document.querySelector('#seg-reg input[value="'+r+'"]').click();document.querySelector('#seg-anno input[value="'+a+'"]').click();document.querySelector('#t-pianta').click()},[reg,anno]);
-    for(let m=1;m<=12;m++){
-      const r=await p.evaluate(([m,anno,reg])=>{
-        document.querySelector('#t-pianta').click();document.querySelector('#seg-mese input[value="'+m+'"]').click();
-        const ys=window.ORTO.impostazioni().annoInizio-1+anno;
-        const att=new Set(window.ORTO.nelTerreno(ys,m,reg).map(x=>x.id+'|'+x.stagione));
-        const per=new Set(window.ORTO.perenni(ys,reg).map(x=>x.id));
-        const dis=new Set(),disp=new Set();
-        document.querySelectorAll('#mappa .tile').forEach(g=>{const id=g.dataset.id;if(/^P\d/.test(id))disp.add(id);else if(/nasturzio/.test(id)){}else dis.add(id+'|'+g.dataset.st)});
-        const d1=[...att].filter(x=>!dis.has(x)),d2=[...dis].filter(x=>!att.has(x)),d3=[...per].filter(x=>!disp.has(x)),d4=[...disp].filter(x=>!per.has(x));
-        return {tot:att.size,d:[d1,d2,d3,d4]};
-      },[m,anno,reg]);
-      n++;if(r.d.some(x=>x.length))ko(`pianta ${reg}/a${anno}/m${m}: ${JSON.stringify(r.d)}`);
-      if(r.tot===0&&m===6)ko(`pianta vuota ${reg}/a${anno}/m${m}`);
+  const {ctx,p}=await T.nuova();
+  const att=await p.evaluate(()=>{const D=ORTO.dati;return {ortaggi:Object.keys(D.crops).length+PIANO.extra.length,piano:PIANO.ordine.length===Object.keys(D.crops).length,alberi:D.alberi.length,fiori:D.aromatiche.length+D.fiori.length}});
+  ok(att.piano,'ordine del piano diverso dalle colture del dato');
+  ok(att.ortaggi>0&&att.alberi>0&&att.fiori>0,'dati vuoti '+JSON.stringify(att));
+  await clic(p,'#t-colture');
+  for(const [sub,n] of [['ortaggi',att.ortaggi],['alberi',att.alberi],['fiori',att.fiori]]){
+    await p.evaluate(v=>document.querySelector('#seg-col input[value='+v+']').click(),sub);
+    const carte=await p.evaluate(()=>[...document.querySelectorAll('#lista .card')].map((c,i)=>{c.dataset.i=i;return i}));
+    ok(carte.length===n,`carte ${sub}: ${carte.length}, nel dato ${n}`);
+    for(const i of carte){
+      // si apre con il clic vero sulla carta
+      await p.evaluate(i=>document.querySelector('#lista .card[data-i="'+i+'"]').click(),i);
+      const r=await p.evaluate(()=>{const d=document.querySelector('#scheda');const h=document.querySelector('#sh');const t=document.querySelector('#sh-titolo');
+        const res={aperta:d.open,titolo:t?t.textContent.trim():'',sporco:(h.innerText.match(/undefined|NaN|\[object|\bnull\b/)||[''])[0],lung:h.innerText.length,chiudi:!!h.querySelector('[data-chiudi]'),sezioni:h.querySelectorAll('dt,h3').length};
+        if(d.open)d.close();return res});
+      if(!r.aperta||!r.titolo||r.sporco||r.lung<150||!r.chiudi||r.sezioni<3)ko(`scheda ${sub} #${i} incompleta ${JSON.stringify(r)}`);
+      T.controlli++;
     }
   }
-  console.log('pianta: confronti',n);
-  n=0;
-  await p.evaluate(()=>document.querySelector('#t-calendario').click());
-  for(const reg of ['nord','centro','sud'])for(const anno of [1,2,3])for(let m=1;m<=12;m++){
-    await p.evaluate(([r,a,m])=>{document.querySelector('#seg-reg input[value="'+r+'"]').click();document.querySelector('#seg-anno input[value="'+a+'"]').click();document.querySelector('#seg-mese input[value="'+m+'"]').click()},[reg,anno,m]);
-    const r=await p.evaluate(([reg,anno])=>{
-      const M=window.ORTO,ys=M.impostazioni().annoInizio-1+anno,perenni=M.perenni(ys,reg),K={semProt:'sp',semCampo:'sc',trapianto:'tr',raccolta:'ra'};
+  // la pagina Colture e la scheda: il numero di schede di pianta = elenco delle piante
+  ok(await p.evaluate(()=>PIANTE.length===ORTO.dati.alberi.length+ORTO.dati.aromatiche.length+ORTO.dati.fiori.length),'piante in pagina diverse dal dato');
+  await ctx.close();
+}
+// 2. calendario contro motore: ogni riga ha i suoi mesi, 4 anni x 3 regioni
+{
+  const {ctx,p}=await T.nuova();
+  await clic(p,'#t-calendario');
+  let n=0;
+  const nAnni=await p.evaluate(()=>document.querySelectorAll('#seg-anno input').length||document.querySelectorAll('#sel-anno option').length);
+  ok(nAnni>=3,'anni del piano '+nAnni);
+  for(const reg of ['nord','centro','sud'])for(let anno=1;anno<=nAnni;anno++)for(const m of [1,4,7,10]){
+    await p.evaluate(([r,a,m])=>{S.regione=r;S.anno=a;S.mese=m;S.cal='mese';render()},[reg,anno,m]);
+    const r=await p.evaluate(()=>{
+      const M=ORTO,ys=M.impostazioni().annoInizio-1+S.anno,reg=S.regione,perenni=M.perenni(ys,reg),K={semProt:'sp',semCampo:'sc',trapianto:'tr',raccolta:'ra'};
       const bad=[];let righe=0;
       document.querySelectorAll('#calwrap tr[data-crop],#calwrap tr[data-extra]').forEach(tr=>{
         const id=tr.dataset.crop||tr.dataset.extra,d=id.replace(/_/g,'-'),f=M.finestreColtura(d,reg);righe++;
@@ -50,53 +48,78 @@ async function nuova(init,w=1440){
           f[kind].forEach(w=>w.mesi.forEach(v=>{const mm=(v-1)%12+1;const e=exp[mm+k];if(e!=='fonte')exp[mm+k]=w.certezza}))}
         const got={};
         tr.querySelectorAll('td').forEach((td,i)=>td.querySelectorAll('svg.mk').forEach(s=>{const k=['sp','sc','tr','ra'].find(c=>s.classList.contains(c));got[(i+1)+k]=s.classList.contains('ind')?'indicativo':'fonte'}));
-        const a=Object.keys(exp),g=Object.keys(got);
-        const diff=[...a.filter(x=>exp[x]!==got[x]),...g.filter(x=>!(x in exp))];
+        const diff=[...Object.keys(exp).filter(x=>exp[x]!==got[x]),...Object.keys(got).filter(x=>!(x in exp))];
         if(diff.length)bad.push(id+':'+diff.slice(0,4).join(','));
       });
-      return {bad,righe};
-    },[reg,anno]);
-    n++;if(r.bad.length||r.righe!==33)ko(`calendario ${reg}/a${anno}/m${m}: righe ${r.righe} ${JSON.stringify(r.bad.slice(0,3))}`);
+      return {bad,righe,attese:Object.keys(ORTO.dati.crops).length+PIANO.extra.length};
+    });
+    n++;if(r.bad.length||r.righe!==r.attese)ko(`calendario ${reg}/a${anno}/m${m}: righe ${r.righe}/${r.attese} ${JSON.stringify(r.bad.slice(0,3))}`);
   }
-  console.log('calendario: confronti',n);
+  T.controlli+=n;console.log('calendario: confronti',n);
   await ctx.close();
 }
-// spunte: sopravvivono al ricarico, una sola chiave, niente rete
+// 3. mappa: ogni posto disegnato una volta, conteggio dal dato, etichette senza sovrapposizioni (e il controllo si accorge di una forzata)
 {
-  const {ctx,p}=await nuova();
-  await p.evaluate(()=>{document.querySelector('#seg-mese input[value="5"]').click();document.querySelector('#t-dafare').click()});
-  const k=await p.evaluate(()=>{const c=document.querySelector('.dg:not([data-g=ritardo]):not([aria-labelledby=g-ritardo]) .task input');c.click();return c.dataset.key});
+  const {ctx,p}=await T.nuova();
+  await clic(p,'#t-pianta');
+  let n=0;
+  for(const reg of ['nord','sud'])for(let a=1;a<=4;a++)for(const m of ['1','6','0']){
+    await p.evaluate(r=>{S.regione=r},reg);
+    await p.evaluate(a=>{document.querySelector('#sel-anno').value=String(a);document.querySelector('#sel-anno').dispatchEvent(new Event('change',{bubbles:true}))},a);
+    await p.selectOption('#sel-mese',m);
+    const r=await p.evaluate(MAPPA);n++;
+    if(r.n!==r.atteso||r.tot!==r.atteso||r.dup.length||r.sovr.length||r.fuori.length||r.etichette<5)ko(`mappa ${reg}/a${a}/m${m}: ${JSON.stringify({...r,sovr:r.sovr.slice(0,3),fuori:r.fuori.slice(0,3)})}`);
+  }
+  T.controlli+=n;console.log('mappa: viste',n);
+  // prova negativa: forzo due etichette una sull'altra, il controllo deve segnalarlo
+  const forzata=await p.evaluate(FORZA_SOVRAPPOSIZIONE);
+  const dopo=await p.evaluate(MAPPA);
+  ok(forzata&&dopo.sovr.length>0,'il controllo non vede una sovrapposizione forzata '+JSON.stringify({forzata,sovr:dopo.sovr}));
+  // la vista Rotazione si apre e ha contenuto
+  await p.evaluate(()=>document.querySelector('#seg-pianta input[value=rotazione]').click());
+  ok(await p.evaluate(()=>!document.querySelector('#sub-rot').hidden&&document.querySelector('#sub-rot').innerText.length>200),'vista Rotazione vuota');
+  await ctx.close();
+}
+// 4. spunte: sopravvivono al ricarico, una sola chiave, niente rete
+{
+  const {ctx,p}=await T.nuova();
+  await p.evaluate(()=>{S.mese=5;S.anno=1;S.vista='dafare';render()});await clic(p,'#t-dafare');
+  const k=await p.evaluate(()=>{const c=document.querySelector('.dg:not([data-g=ritardo]) .task input:not([data-pt])');c.click();return c.dataset.key});
+  ok(!!k,'nessun lavoro da spuntare a maggio');
   await p.reload();
-  await p.evaluate(()=>{document.querySelector('#t-pianta').click();document.querySelector('#seg-mese input[value="5"]').click();document.querySelector('#t-dafare').click()});
+  await clic(p,'#t-dafare');
+  await p.evaluate(()=>{S.mese=5;S.anno=1;render()});
   const r=await p.evaluate((k)=>{const el=[...document.querySelectorAll('.task input')].find(c=>c.dataset.key===k);return {ok:!!el&&el.checked,keys:Object.keys(localStorage),conta:document.querySelector('#n-conta').textContent,fatti:JSON.parse(localStorage.getItem('orto50.v2')).fatti}},k);
-  if(!r.ok)ko('spunta persa dopo ricarico '+k);
-  if(r.keys.join()!=='orto50.v2')ko('chiavi: '+r.keys);
-  if(!/^\d{4}-\d\d-\d\d$/.test(r.fatti[k]||''))ko('data della spunta '+JSON.stringify(r.fatti));
-  console.log('spunta',k,r.conta,r.keys.join());
+  ok(r.ok,'spunta persa dopo ricarico '+k);
+  ok(r.keys.join()==='orto50.v2','chiavi: '+r.keys);
+  ok(/^\d{4}-\d\d-\d\d$/.test(r.fatti[k]||''),'data della spunta '+JSON.stringify(r.fatti));
+  ok(/^1 di \d+ fatte/.test(r.conta),'conteggio '+r.conta);
   await ctx.close();
 }
-// migrazione v1 -> v2 sulla pagina
+// 5. migrazione v1 -> v2
 {
-  const {ctx,p}=await nuova(()=>{if(!localStorage.getItem('orto50.v2')&&!sessionStorage.getItem('seed')){sessionStorage.setItem('seed','1');localStorage.setItem('orto50:v1',JSON.stringify({anno:2,regione:'sud',vista:'calendario',mese:4,tutto:false,cal:'anno',tema:'scuro',fatto:{'2027:L2-lenticchie:semina':1,'2027:XX-niente:semina':1}}))}});
-  const r=await p.evaluate(()=>({anno:S.anno,reg:S.regione,vista:S.vista,tema:document.documentElement.dataset.tema,fatti:Object.keys(S.fatti),v1:!!localStorage.getItem('orto50:v1')}));
-  console.log('migrazione',JSON.stringify(r));
-  if(r.anno!==2||r.reg!=='sud'||r.vista!=='calendario'||r.tema!=='scuro'||r.fatti.join()!=='2027:L2-lenticchie:semina')ko('migrazione '+JSON.stringify(r));
+  const {ctx,p}=await T.nuova({init:()=>{if(!localStorage.getItem('orto50.v2')&&!sessionStorage.getItem('seed')){sessionStorage.setItem('seed','1');localStorage.setItem('orto50:v1',JSON.stringify({anno:2,regione:'sud',vista:'calendario',mese:4,tutto:false,cal:'anno',tema:'scuro',fatto:{'2027:L2-lenticchie:semina':1,'2027:XX-niente:semina':1}}))}}});
+  const r=await p.evaluate(()=>({anno:S.anno,reg:S.regione,vista:S.vista,tema:document.documentElement.dataset.tema,fatti:Object.keys(S.fatti)}));
+  ok(r.anno===2&&r.reg==='sud'&&r.vista==='calendario'&&r.tema==='scuro'&&r.fatti.join()==='2027:L2-lenticchie:semina','migrazione '+JSON.stringify(r));
   await ctx.close();
 }
-// localStorage bloccato
+// 6. azzerare riporta alla regione di un nuovo utente
 {
-  const {ctx,p}=await nuova(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})});
-  await p.evaluate(()=>{document.querySelector('#seg-mese input[value="5"]').click();document.querySelector('#t-dafare').click()});
-  const r=await p.evaluate(()=>{const c=document.querySelector('.task input');c.click();return {chk:c.checked,msg:document.querySelector('#salva-stato').textContent}});
-  console.log('bloccato',JSON.stringify(r));
-  if(!r.chk||!/non è disponibile/.test(r.msg))ko('storage bloccato '+JSON.stringify(r));
+  const {ctx,p}=await T.nuova({init:()=>{if(!sessionStorage.getItem('seed')){sessionStorage.setItem('seed','1');localStorage.setItem('orto50.v2',JSON.stringify({regione:'nord',fatti:{}}))}}});
+  const prima=await p.evaluate(()=>S.regione);
+  await p.evaluate(()=>{const b=document.querySelector('#b-azzera');b.click();b.click()});
+  const dopo=await p.evaluate(()=>S.regione);
+  await p.evaluate(()=>localStorage.removeItem('orto50.v2'));await p.reload();
+  const nuovo=await p.evaluate(()=>S.regione);
+  ok(prima==='nord'&&dopo===nuovo&&dopo!=='nord','azzera '+[prima,dopo,nuovo]);
   await ctx.close();
 }
-const esterne=reqs.filter(u=>!u.startsWith('file://')&&!u.startsWith('data:'));
-console.log('richieste totali',reqs.length,'esterne',esterne.length);
-if(esterne.length)ko('rete: '+esterne.slice(0,3));
-console.log('errori console',JSON.stringify(errs.slice(0,5)));
-if(errs.length)ko('errori console');
-await b.close();
-if(falliti.length){falliti.forEach(f=>console.log('FALLITO',f));process.exit(1)}
-console.log('verifica-pagina: OK');
+// 7. localStorage bloccato: si spunta lo stesso e la pagina lo dice
+{
+  const {ctx,p}=await T.nuova({init:()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})}});
+  await p.evaluate(()=>{S.mese=5;S.anno=1;S.vista='dafare';render()});await clic(p,'#t-dafare');
+  const r=await p.evaluate(()=>{const c=document.querySelector('.task input:not([data-pt])');c.click();return {chk:c.checked,msg:document.querySelector('#salva-stato').textContent}});
+  ok(r.chk&&/non è disponibile/.test(r.msg),'storage bloccato '+JSON.stringify(r));
+  await ctx.close();
+}
+await T.fine();

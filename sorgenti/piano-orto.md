@@ -102,7 +102,7 @@ Optional extra: 2 nasturzi at the ends of L1 in summer, drawn as markers with no
 **Limit of three years:** each family returns to a bed after a two-year break. That is short for solanacee, alliums, piselli and meloni, where about 4 years or more is usually advised (to confirm). To mitigate:
 - Use grafted or resistant tomatoes, melanzane and meloni.
 - Remove all diseased residues and every leftover potato.
-- Add mature compost yearly, 3–4 kg/m² on S and on L1 before the cucurbits. Add none on R3 or on the other legumes.
+- Add mature compost on the beds listed in section 7 (S and the cucurbit beds get the most). The old yearly 3–4 kg/m² on S and L1 is replaced by that table.
 - If wilt, white rot or nematodes appear, skip that crop in that bed for a cycle and grow it in pots.
 
 ## 4. CROP SHEETS
@@ -140,6 +140,18 @@ Bed codes are group rows. The actual bed is the sector for that year plus the ro
 | prezzemolo | Apiacee | R1 | Gigante d'Italia; Comune | asparagi, pomodori | lattuga, sedano, menta | Slow to germinate: soak the seed |
 | finocchi | Apiacee | R3 | Romanesco; Wädenswiler | spinaci, lattuga | pomodori, fagioli, peperoni, melanzane, carote | Earth up; irregular watering makes it bolt |
 | sedano | Apiacee | R2 | Dorato d'Asti; Verde Pascal | bietola, fagioli | patate, prezzemolo, lattuga | Constant water |
+| cavoli | Brassicacee | K1 | Tondo precoce; Macerata tardivo; Cuore di bue | legumes, pomodori, salvia, rosmarino, sedano | other Brassicacee for 3 years | Net against cavolaia; no waterlogging |
+| rape | Brassicacee | K2 | Quarantina; Golden ball | carote, finocchi, cipolle, lattuga | after other Brassicacee | Autumn sowing avoids flea beetle |
+| ravanelli | Brassicacee | K3 | Saxa; Burro gigante | lattuga | after cavoli, rucola | Small sowings every 10–15 days, not in midsummer |
+| fagiolini | Fabacee | U2, U3 | Rocquencourt; Bobis | lattuga, pomodori, cavoli | aglio, cipolle | Two sowings, April–June and July |
+| zucchine | Cucurbitacee | Z2 | Milano nera; Tonda di Toscana | erbe aromatiche, fagioli, cipolle | other Cucurbitacee for 3 years | Replace tired plants in July–August |
+| cetrioli | Cucurbitacee | Z1 | Burpless | lattuga, cavoli, ravanelli | other Cucurbitacee | Non-woven fabric for about 20 days after transplant |
+| anguria | Cucurbitacee | Z3 | Cometa; Luteo (mini) | lattuga, spinaci, cipolle | other Cucurbitacee for 4 years | Mini types, 50 cm in row |
+| barattiere | Cucurbitacee | Z1 | Monopoli | not found | not found | One field trial only; data indicative |
+| porro | Amarillidacee | Y1 | Gigante d'inverno; Excelsior | carote, cavoli, lattuga | legumes, after cipolle or aglio | Net from mid-September to October |
+| barbabietola-zucchero | Amarantacee | Y2 | not found | not found | not found | Spacing and cultivars estimated from garden beet |
+| barbabietola-rossa | Amarantacee | Y2 | Detroit; Chioggia; Cylindra | not found | not found | Harvest roots of 5–8 cm |
+| aglione | Amarillidacee | Y3 | Aglione della Valdichiana (single type) | not found | not found | Cloves in October–November, harvest June–July |
 
 **Label on the page**
 - "Raccolto simbolico" (token harvest): **ceci, lenticchie, arachidi**. Arachidi are also risky in Nord.
@@ -192,3 +204,69 @@ crops:{id:{name,family,cultivars,good,bad,tip,yield?,cal:{nord|centro|sud:{semPr
 - Script check of the beds: no listed bad pair shares a rotating bed, and no tile overlaps in time across the 3-year cycle and its restart. This used the Centro half-months above.
 
 **inferred:** all periods, plant counts, yields, cultivar choices and companion lists come from general horticultural knowledge, not from sources checked here.
+
+## 6. STEP 3: 400 m² PLAN, FOUR-YEAR ROTATION 2027–2030
+Sections 1, 3 and 5 above describe the earlier 50 m² plan. This section replaces their geometry and rotation: the data in `orto-dati.json` is authoritative.
+
+**Blocks** (bed 3.0 × 0.9 m): O1 has sectors A, B, C and the perennial strip P1–P5 as before. O2 has D, E, F and O3 has G, H, with no strip. Rows sit 1.3 m apart in O2 and O3 and 1.3 m apart in O1 from y = 1.5.
+
+**Rotation** (4 years, the cycle length is the rotation length):
+
+| | A | B | C | D | E | F | G | H |
+|---|---|---|---|---|---|---|---|---|
+| 2027 | L | S | R | N | U | K | Z | Y |
+| 2028 | S | R | N | L | K | Z | Y | U |
+| 2029 | R | N | L | S | Z | Y | U | K |
+| 2030 | N | L | S | R | Y | U | K | Z |
+
+New groups: **N** green manure (avena) with row 3 left as mulch and no tile; **U** girasoli and calendula, then fagiolini; **K** cavoli, rape, ravanelli; **Z** cucurbits and barattiere; **Y** porro, barbabietole, aglione.
+
+**Tiles of the new groups** (Centro half-months; -3 = early November of the previous year; a value above 24 is the next year). These periods are my indicative values: the crop windows in the data override them. Windows changed from the first draft because of the crop facts: U3 starts at 13 (second sowing in July), U2 ends at 16, Y2 sugar beet ends at 14 and red beet at 16 (harvest windows run to August).
+
+| group-row | crop | x | w | plants | from–to |
+|---|---|---|---|---|---|
+| N1 | *avena (extra)* | 0 | 3 | broadcast | -3–9 (year 1: late-winter or other first-year window) |
+| N2 | *avena (extra)* | 0 | 3 | broadcast | 1–9 |
+| U1 | *girasoli (extra)* | 0 | 1.5 | 3 | 7–17 |
+| U1 | *calendula (extra)* | 1.5 | 1.5 | 6 | 6–20 |
+| U2 | fagiolini | 0 | 3 | 13 | 6–16 |
+| U3 | fagiolini | 0 | 3 | 13 | 13–20 |
+| K1 | cavoli | 0 | 3 | 6 | 16–28 |
+| K2 | rape | 0 | 3 | 18 | 17–24 |
+| K3 | ravanelli | 0 | 3 | 60 | 4–10 |
+| K3 | ravanelli | 0 | 3 | 60 | 18–23 |
+| Z1 | cetrioli | 0 | 1.5 | 3 | 8–18 |
+| Z1 | barattiere | 1.5 | 1.5 | 5 | 8–15 |
+| Z2 | zucchine | 0 | 3 | 3 | 8–19 |
+| Z3 | anguria | 0 | 3 | 5 | 8–16 |
+| Y1 | porro | 0 | 3 | 20 | 9–24 |
+| Y2 | barbabietola-zucchero | 0 | 1.5 | 7 | -3–14 (year 1: late-winter or other first-year window) |
+| Y2 | barbabietola-rossa | 1.5 | 1.5 | 8 | 5–16 |
+| Y3 | aglione | 0 | 3 | 10 | -4–13 (year 1: late-winter or other first-year window) |
+
+Sugar beet is sown in autumn at the main window (Sud practice) and in late winter in year 1 only. Aglione cloves go in the ground in January–February 2027, then in October–November from then on.
+
+**Not found in any source (marked indicativo):** sugar beet spacing, cultivars and days; aglione days, neighbours and diseases; barattiere sowing date and days from sowing; cavolo nero days; avena dates.
+
+## 7. STEP 4c: SOIL ENRICHMENT (compost, manure) AND NEW PLANTS
+
+Data: `terreno` in `orto-dati.json` (`regole`, `lavori`, `righe`) and `arricchimento` on every crop, tree, flower and herb. All values are *indicativo* except the 1-5 kg/m² range (sources in `terreno.regole.intervallo`). Compost is worked into the top 10-15 cm and the bed waits about one month before sowing or planting. No chemical doses.
+
+**Bed jobs** (the bed is the sector of the group that year plus the row; Centro half-months, Nord shifts S1, S3, Z, L1 later):
+
+| job | bed | window | kg/m² |
+|---|---|---|---|
+| te-s1, te-s3 | S1, S3 | 1-2 (Nord 3-4) | 3.5 |
+| az-compost-solanacee | S2 | 6-7 | 3 |
+| te-z2, te-z3 | Z2, Z3 | 3-4 (Nord 4-5) | 3.5, 3 |
+| te-z1 | Z1 | 5 | 3 |
+| az-compost-cucurbiti | L1, in the holes for zucche and meloni | 10-11 (Nord 11-12) | 3 |
+| te-k1, te-k2 | K1, K2 | 12-13 | 3 |
+| te-r1, te-r2, te-y1 | R1, R2, Y1 | first year only (R1 1, R2 1-2, Y1 5-6) | 2 |
+| te-striscia | P2, P3, P5 | 1-2 | 1.5 (surface) |
+
+Rows R3, Y2, Y3, K3, L2, L3, U1-U3 and the beds P1, P4 have no job: the previous year's compost is enough (`righe`). The two old compost ids are reused by their new jobs, so saved ticks stay valid. Aged manure is allowed only on the potato bed and on trees; rotted manure compost is fine anywhere (`terreno.regole.letame`).
+
+**Trees** (window 3-4, surface, dose from each record's `arricchimento`): te-olivi, te-melograni, te-alberi (10 fruit trees) and te-spalliere (vite, more, rosa). February 2027: olivi 36 kg + melograni 16 kg = 52 kg. January 2027 (Centro): S1, S3, R1, R2 and the strip, about 43 kg, bagged compost (the compost heap is not ready yet).
+
+**New plants (rule B).** A record with `impianto: 'nuovo'` (alberi, aromatiche, fiori) has no pruning, prevention or soil tasks until the saved state says `piante[id] === true`. Until then it has one "Pianta ..." task per season in its planting window (id `<season>:pianta-<id>`, with `kgImpianto` of compost where the record has it). `impianto: 'esistente'` is active unless `piante[id] === false`. Girasoli follow their bed tiles; lavanda never gives a task. Trees planted after the `anni.da` year follow the year rule of `arricchimento.anni`, counted from the plan start.

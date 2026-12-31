@@ -490,7 +490,7 @@
  },
  "pomodori": {
   "tipo": "varieta",
-  "testo": "Un solo ciclo, ma lo allunghi scegliendo i ritmi: Dunne è precoce, San Marzano medio-precoce, Costoluto di Parma tardivo; così raccogli da agosto a settembre. Lascia crescere le indeterminate senza fermarle e cima a settembre. Per pomodori più tardivi trapianta a fine luglio o radica i succhioni come talee: servono posti in più, in alternativa.",
+  "testo": "Un solo ciclo, ma lo allunghi scegliendo varietà con ritmi diversi: Dunne è precoce, San Marzano medio, Costoluto di Parma tardivo; così raccogli da agosto a settembre. Lascia crescere le indeterminate senza fermarle e cima a settembre. Per pomodori più tardivi trapianta a fine luglio o radica i succhioni come talee: servono posti in più, in alternativa.",
   "varieta": [
    {
     "nome": "Dunne",
@@ -500,8 +500,7 @@
    {
     "nome": "San Marzano",
     "ciclo": "medio",
-    "certezza": "fonte",
-    "nota": "medio-precoce"
+    "certezza": "fonte"
    },
    {
     "nome": "Costoluto di Parma",
@@ -980,6 +979,435 @@
    "https://www.ortodacoltivare.it/ortaggi/patata/",
    "https://www.ortodacoltivare.it/verdure/varieta/patate-semina.html",
    "https://www.cosedicasa.com/casa-in-fiore/piante/patata-pianta-91355"
+  ]
+ },
+ "cavoli": {
+  "tipo": "varieta",
+  "testo": "Trapianta varietà di ciclo diverso a fine agosto-settembre: Tondo precoce per raccogliere da ottobre, Macerata tardivo per l'inverno. Il cavolo nero si raccoglie foglia per foglia da ottobre a febbraio.",
+  "varieta": [
+   {
+    "nome": "Tondo precoce",
+    "ciclo": "precoce",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Macerata tardivo",
+    "ciclo": "tardivo",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Cuore di bue",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "trapianto",
+    "quando": [
+     16,
+     18
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/cavolfiore/",
+   "https://www.ortodacoltivare.it/ortaggi/cappuccio/",
+   "https://www.ortodacoltivare.it/ortaggi/cavolo-nero-toscano/",
+   "https://www.ortomio.it/piante-da-orto/cavolfiore",
+   "https://www.ortomio.it/piante-da-orto/cavolo-cappuccio"
+  ]
+ },
+ "rape": {
+  "tipo": "turni",
+  "testo": "In piano si semina da agosto a ottobre, per la rapa e per la cima di rapa. In alternativa fuori piano, per la sola rapa, da marzo a giugno.",
+  "varieta": [
+   {
+    "nome": "Quarantina",
+    "ciclo": "precoce",
+    "certezza": "fonte",
+    "nota": "circa 40 giorni"
+   },
+   {
+    "nome": "Golden ball",
+    "ciclo": "medio",
+    "certezza": "fonte",
+    "nota": "circa 60 giorni"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     15,
+     20
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     12
+    ],
+    "fuoriPiano": true
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/rapa/",
+   "https://www.ortodacoltivare.it/ortaggi/cime-di-rapa/"
+  ]
+ },
+ "ravanelli": {
+  "tipo": "turni",
+  "testo": "Semina poco alla volta, un tratto ogni 10-15 giorni, evitando il caldo estivo. Le semine stanno da marzo ad aprile e da settembre a ottobre.",
+  "varieta": [
+   {
+    "nome": "Saxa",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Burro gigante",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     17,
+     20
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/ravanelli/",
+   "https://www.cosedicasa.com/casa-in-fiore/piante/ravanello-pianta-95359"
+  ]
+ },
+ "fagiolini": {
+  "tipo": "turni",
+  "testo": "Semina i nani a scaglioni, da aprile a giugno e di nuovo a luglio. Raccogli i baccelli da giugno a ottobre.",
+  "varieta": [
+   {
+    "nome": "Rocquencourt",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Bobis",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     7,
+     12
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     13,
+     14
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/fagiolini/",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/seminare-e-coltivare-fagiolo-e-fagiolino-93869"
+  ]
+ },
+ "zucchine": {
+  "tipo": "turni",
+  "testo": "Fai un secondo trapianto quando la prima pianta è stanca, a luglio o ad agosto. Raccogli fino a ottobre.",
+  "varieta": [
+   {
+    "nome": "Milano nera",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Tonda di Toscana",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     9,
+     16
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/zucchine/",
+   "https://www.ortomio.it/piante-da-orto/zucchino"
+  ]
+ },
+ "cetrioli": {
+  "tipo": "turni",
+  "testo": "Trapianta dopo le ultime gelate, da maggio a luglio. Dopo qualche settimana ripeti con una seconda piantina per arrivare fino all'autunno.",
+  "varieta": [
+   {
+    "nome": "Burpless",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     8
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     9,
+     14
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/cetriolo/",
+   "https://www.ortomio.it/piante-da-orto/cetriolo"
+  ]
+ },
+ "anguria": {
+  "tipo": "varieta",
+  "testo": "Scegli i tipi mini, come Cometa e Luteo: occupano meno spazio dei frutti giganti. Trapianta da aprile a giugno e raccogli da giugno a settembre.",
+  "varieta": [
+   {
+    "nome": "Cometa",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Luteo",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     10
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     7,
+     12
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/anguria/",
+   "https://www.ortomio.it/piante-da-orto/anguria"
+  ]
+ },
+ "barattiere": {
+  "tipo": "unico",
+  "testo": "Prepara le piantine in vaschetta e trapiantale ad aprile e maggio. Raccogli i frutti ancora acerbi e croccanti, da giugno a luglio.",
+  "varieta": [
+   {
+    "nome": "Monopoli",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte",
+    "nota": "popolazione locale"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     8
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     8,
+     10
+    ]
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7284943"
+  ]
+ },
+ "porro": {
+  "tipo": "turni",
+  "testo": "Trapianta i porri tra maggio e giugno. Con le varietà tardive raccogli da ottobre a febbraio.",
+  "varieta": [
+   {
+    "nome": "Gigante d'inverno",
+    "ciclo": "tardivo",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Excelsior",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     10
+    ]
+   },
+   {
+    "tipo": "trapianto",
+    "quando": [
+     9,
+     12
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/porro/",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/come-trapiantare-il-porro-nell-orto-passo-dopo-passo-62878"
+  ]
+ },
+ "barbabietola-zucchero": {
+  "tipo": "unico",
+  "testo": "Semina in autunno, tra ottobre e novembre, per raccogliere da maggio a luglio. Con la semina di febbraio-marzo, solo nel primo anno, raccogli tra fine agosto e inizio ottobre.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     19,
+     22
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     3,
+     6
+    ],
+    "soloAnno1": true
+   }
+  ],
+  "certezza": "indicativo",
+  "fonte": [
+   "https://www.greenstyle.it/barbabietola-da-zucchero-327767.html",
+   "https://www.skuola.net/agraria/barbabietola-zucchero-agraria.html"
+  ]
+ },
+ "barbabietola-rossa": {
+  "tipo": "varieta",
+  "testo": "Semina da marzo a giugno e raccogli le radici da aprile a settembre, quando misurano 5-8 cm.",
+  "varieta": [
+   {
+    "nome": "Detroit",
+    "ciclo": "medio",
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Chioggia",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   },
+   {
+    "nome": "Cylindra",
+    "ciclo": "medio",
+    "cicloNoto": false,
+    "certezza": "fonte"
+   }
+  ],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     5,
+     12
+    ]
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/barbabietola/",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/coltivare-la-barbabietola-rossa-43207"
+  ]
+ },
+ "aglione": {
+  "tipo": "unico",
+  "testo": "Pianta gli spicchi in autunno, da ottobre a novembre; solo nel primo anno puoi piantarli a gennaio e febbraio. Raccogli le teste da giugno a luglio.",
+  "varieta": [],
+  "giri": [
+   {
+    "tipo": "semina",
+    "quando": [
+     19,
+     22
+    ]
+   },
+   {
+    "tipo": "semina",
+    "quando": [
+     1,
+     4
+    ],
+    "soloAnno1": true
+   }
+  ],
+  "certezza": "fonte",
+  "fonte": [
+   "https://www.ortodacoltivare.it/ortaggi/aglione/"
   ]
  }
 }

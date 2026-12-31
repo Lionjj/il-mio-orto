@@ -97,7 +97,7 @@ function prove(NEW_, DATI_ = DATI) {
   const e = (m) => err.push(m);
   const ids = Object.keys(NEW_);
   const attesi = Object.keys(DATI_.crops);
-  if (ids.length !== 30) e(`attesi 30 id, trovati ${ids.length}`);
+  if (ids.length !== 42) e(`attesi 42 id, trovati ${ids.length}`);
   for (const i of attesi) if (!NEW_[i]) e(`id mancante: ${i}`);
   for (const i of ids) if (!DATI_.crops[i]) e(`id sconosciuto: ${i}`);
 
@@ -227,13 +227,13 @@ const prima = Object.fromEntries(ORIGINALI.map((f) => [f, hash(f)]));
 if (!process.argv.includes('--senza-motore') && base.length === 0) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'continuita-'));
   try {
-    for (const f of ['orto-dati.json', 'orto-motore.js', 'valida-orto.mjs', 'prova-motore.mjs']) fs.copyFileSync(path.join(QUI, f), path.join(tmp, f));
+    for (const f of ['orto-dati.json', 'orto-motore.js', 'valida-orto.mjs', 'prova-motore.mjs', 'dati-prova.mjs']) fs.copyFileSync(path.join(QUI, f), path.join(tmp, f));
     const un = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--unisci', path.join(tmp, 'orto-dati.json')], { encoding: 'utf8' });
     ok(un.status === 0, 'unione nella copia temporanea fallita: ' + un.stdout + un.stderr);
     const va = spawnSync(process.execPath, [path.join(tmp, 'valida-orto.mjs'), path.join(tmp, 'orto-dati.json')], { encoding: 'utf8', timeout: 120000 });
     console.log('valida-orto.mjs (copia unita): ' + (va.stdout.trim().split('\n').slice(-1)[0] || va.stderr.trim()));
     ok(va.status === 0, 'valida-orto.mjs fallito sulla copia unita: ' + va.stdout.slice(0, 600));
-    const pm = spawnSync(process.execPath, [path.join(tmp, 'prova-motore.mjs')], { encoding: 'utf8', timeout: 540000 });
+    const pm = spawnSync(process.execPath, [path.join(tmp, 'prova-motore.mjs')], { encoding: 'utf8', timeout: 540000, env: { ...process.env, COMPITI_V1: path.join(QUI, '..', 'prove', 'compiti-v1.json') } });
     console.log('prova-motore.mjs (copia unita): ' + pm.stdout.trim().split('\n').filter(Boolean).slice(-3).join(' | '));
     ok(pm.status === 0, 'prova-motore.mjs fallito sulla copia unita: ' + (pm.stdout + pm.stderr).slice(0, 600));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

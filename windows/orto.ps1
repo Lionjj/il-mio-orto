@@ -67,11 +67,12 @@ function Aggiorna {
     return $true
 }
 
-function Collegamento($percorso, $programma, $argomenti, $stile) {
+function Collegamento($percorso, $programma, $argomenti, $stile, $icona) {
     $c = (New-Object -ComObject WScript.Shell).CreateShortcut($percorso)
     $c.TargetPath = $programma
     $c.Arguments = $argomenti
     $c.WindowStyle = $stile
+    if ($icona -and (Test-Path -LiteralPath $icona)) { $c.IconLocation = "$icona,0" }
     $c.Save()
 }
 
@@ -113,7 +114,7 @@ try {
     if ($PSCommandPath -ne $Script) { Copy-Item -LiteralPath $PSCommandPath -Destination $Script -Force }
     $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     Collegamento (Join-Path ([Environment]::GetFolderPath('Startup')) 'Il mio orto - aggiorna.lnk') $ps "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$Script`"" 7
-    Collegamento (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Il mio orto.lnk') (Join-Path $Copia 'index.html') '' 1
+    Collegamento (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Il mio orto.lnk') (Join-Path $Copia 'index.html') '' 1 (Join-Path $Copia 'windows\orto.ico')
 } catch { Scrivi "Collegamenti non creati: $_"; exit 1 }
 if (-not $Riuscito) { Scrivi 'Collegamenti a posto, ma il progetto NON e'' aggiornato: vedi il messaggio qui sopra.'; exit 1 }
 Scrivi 'Fatto. Apri "Il mio orto" dal desktop: si aggiorna a ogni accesso a Windows.'
